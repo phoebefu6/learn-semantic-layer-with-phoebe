@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Build a small semantic layer: tables, keys, joins and metrics in one text file. The page tests your file against real rows, writes the SQL, and refuses a join that would repeat rows.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Build one: measures, dimensions, joins - learn semantic layer with phoebe">
+<meta property="og:description" content="Session 3 of 6. Write tables, keys, joins and metrics. The page checks the file, writes the SQL, and says no when a join would repeat rows.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/courses/03-build-one.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build one: measures, dimensions, joins - learn semantic layer with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. A small semantic layer that you write yourself.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · Build one: measures, dimensions, joins - learn semantic layer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-semantic-layer-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Semantic Layer with Phoebe · Session 3 of 6</div>
+    <h1><span class="accent">Build one:</span> measures, dimensions, joins</h1>
+    <p class="sub">Tonight you build a small semantic layer. You describe the tables, say which way the joins go, and write the metrics. A compiler turns your file into SQL. And when a question would give a wrong number, it says no.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Core</span>
+      <span class="chip audience">Analytics and data engineers</span>
+      <span class="chip audience">Basic SQL, a little Python</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Keys, directions, SQL</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: grow your own layer</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">You have definitions from session 2. They name a table and a formula. That is enough for a total. It is not enough for "by region", because the region is two tables away from the order. The tables of Kettle &amp; Co are constructed. The checks and the SQL are real and run in your browser.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You have a working file with five tables and five metrics. You can say which joins are safe and why. You can read a compiler and explain it to a colleague.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers tables, grain and keys</span>
+      <h2>Tell the layer what one row is</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A compiler cannot guess. Before it can join anything, it has to know three things about each table: what one row stands for, which column names that row, and which other tables it points to.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six tables of Kettle and Co with arrows that point from the many side to the one side. Order lines, 744 rows, point to orders, 489 rows, and to products, 7 rows. Orders point to customers, 210 rows. Customers point to regions, 4 rows. Weekly subscriber counts, 52 rows, point to regions.">
+        <defs>
+          <filter id="s3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="15" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3aH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s3aS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s3aB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s3aN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s3aM { font: 400 11.5px ui-monospace, Menlo, monospace; fill: #142324; }
+        </style>
+        <g filter="url(#s3aSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="40" width="178" height="96" rx="6" transform="rotate(-0.5 113 88)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M38 74 L188 74" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="350" y="40" width="178" height="96" rx="6" transform="rotate(0.4 439 88)" fill="#FFFFFF" stroke="#6D3709" stroke-width="2.2"/>
+          <path d="M364 74 L514 74" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="676" y="40" width="178" height="96" rx="6" transform="rotate(-0.4 765 88)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M690 74 L840 74" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="24" y="262" width="178" height="96" rx="6" transform="rotate(0.4 113 310)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M38 296 L188 296" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="350" y="262" width="178" height="96" rx="6" transform="rotate(-0.4 439 310)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M364 296 L514 296" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="676" y="262" width="178" height="96" rx="6" transform="rotate(0.5 765 310)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M690 296 L840 296" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <path d="M208 88 L344 88" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3aAr)"/>
+          <path d="M534 88 L670 88" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3aAr)"/>
+          <path d="M113 142 L113 256" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3aAr)"/>
+          <path d="M765 142 L765 256" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3aAr)"/>
+          <path d="M534 310 L670 310" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3aAr)"/>
+        </g>
+        <text class="s3aH" x="38" y="64">order_lines</text>
+        <text class="s3aS" x="188" y="64" text-anchor="end">744 rows</text>
+        <text class="s3aS" x="38" y="94">one row = a product in an order</text>
+        <text class="s3aB" x="38" y="118">no key in the file</text>
+        <text class="s3aH" x="364" y="64">orders</text>
+        <text class="s3aS" x="514" y="64" text-anchor="end">489 rows</text>
+        <text class="s3aS" x="364" y="94">one row = one order</text>
+        <text class="s3aM" x="364" y="118">key: order_id</text>
+        <text class="s3aH" x="690" y="64">customers</text>
+        <text class="s3aS" x="840" y="64" text-anchor="end">210 rows</text>
+        <text class="s3aS" x="690" y="94">one row = one customer</text>
+        <text class="s3aM" x="690" y="118">key: customer_id</text>
+        <text class="s3aH" x="38" y="286">products</text>
+        <text class="s3aS" x="188" y="286" text-anchor="end">7 rows</text>
+        <text class="s3aS" x="38" y="316">one row = one product</text>
+        <text class="s3aM" x="38" y="340">key: product_id</text>
+        <text class="s3aH" x="364" y="286">subscriber_weeks</text>
+        <text class="s3aS" x="514" y="286" text-anchor="end">52 rows</text>
+        <text class="s3aS" x="364" y="316">one row = region and Sunday</text>
+        <text class="s3aB" x="364" y="340">no key in the file</text>
+        <text class="s3aH" x="690" y="286">regions</text>
+        <text class="s3aS" x="840" y="286" text-anchor="end">4 rows</text>
+        <text class="s3aS" x="690" y="316">one row = one region</text>
+        <text class="s3aM" x="690" y="340">key: region</text>
+        <text class="s3aB" x="276" y="76" text-anchor="middle">on order_id</text>
+        <text class="s3aB" x="602" y="76" text-anchor="middle">on customer_id</text>
+        <text class="s3aB" x="125" y="204">on product_id</text>
+        <text class="s3aB" x="753" y="204" text-anchor="end">on region</text>
+        <text class="s3aB" x="602" y="298" text-anchor="middle">on region</text>
+        <text class="s3aS" x="276" y="108" text-anchor="middle">many to one</text>
+        <text class="s3aS" x="602" y="108" text-anchor="middle">many to one</text>
+        <text class="s3aS" x="602" y="330" text-anchor="middle">many to one</text>
+        <text class="s3aN" x="440" y="396" text-anchor="middle">Walk along an arrow and each row finds one partner. Walk against it and a row can find many.</text>
+        <text class="s3aN" x="440" y="418" text-anchor="middle">The arrows are the most useful thing you write in the whole file.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every arrow points to a table where the key appears only once</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Three words you need tonight<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Grain</strong> means what one row stands for. In <code>orders</code> it is one order. In <code>order_lines</code> it is one product in one order.</p>
+        <p><strong>Key</strong> means the column that names one row and never repeats. In <code>orders</code> it is <code>order_id</code>. dbt calls this a primary entity. Cube and Looker call it a primary key.</p>
+        <p><strong>Dimension</strong> means a column you may split by, such as region or channel. <strong>Measure</strong> means something you add up or count, such as goods value.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>A key is a claim, so test it<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Suppose somebody writes <code>key: order_id</code> for the table <code>order_lines</code>. It looks reasonable. But 744 rows hold only 489 different order ids. The claim is false, and every join that trusts it repeats rows.</p>
+        <p>The page tests each key against the real rows and prints that sentence. Your own layer should do the same after each load. It is one query: count the rows, count the different values, compare.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers paths that keep rows and paths that repeat them</span>
+      <h2>Joins have a direction</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">To split revenue by region, the compiler walks from table to table until it finds the region. Some walks are safe. Others make copies of your rows on the way.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two walks. Revenue by storefront walks from orders to customers to regions, along the arrows, and each order stays one row. Revenue by category would walk from orders to order lines, against the arrow, and one order becomes up to three rows. The compiler stops there.">
+        <defs>
+          <filter id="s3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3bH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s3bL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s3bS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s3bN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s3bK { font: 400 11px Inter, sans-serif; fill: #142324; }
+        </style>
+        <g filter="url(#s3bSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="200" y="20" width="186" height="62" rx="6" transform="rotate(0.4 293 51)" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <rect x="432" y="20" width="186" height="62" rx="6" transform="rotate(-0.4 525 51)" fill="#FFFFFF" stroke="#285153" stroke-width="2"/>
+          <path d="M390 51 L426 51" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3bAr)"/>
+          <rect x="664" y="20" width="186" height="62" rx="6" transform="rotate(0.4 757 51)" fill="#FFFFFF" stroke="#285153" stroke-width="2"/>
+          <path d="M622 51 L658 51" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3bAr)"/>
+          <path d="M24 140 L856 140" fill="none" stroke="#C5D8D8" stroke-width="1.6" stroke-dasharray="4 6"/>
+          <rect x="200" y="206" width="186" height="62" rx="6" transform="rotate(-0.4 293 237)" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <rect x="496" y="160" width="150" height="40" rx="6" transform="rotate(0.6 571 180)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <path d="M392 237 C440 237 440 180 488 180" fill="none" stroke="#991B1B" stroke-width="2" marker-end="url(#s3bAr)"/>
+          <rect x="496" y="216" width="150" height="40" rx="6" transform="rotate(-0.4 571 236)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <path d="M392 237 C440 237 440 236 488 236" fill="none" stroke="#991B1B" stroke-width="2" marker-end="url(#s3bAr)"/>
+          <rect x="496" y="272" width="150" height="40" rx="6" transform="rotate(0.5 571 292)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <path d="M392 237 C440 237 440 292 488 292" fill="none" stroke="#991B1B" stroke-width="2" marker-end="url(#s3bAr)"/>
+          <rect x="686" y="180" width="170" height="108" rx="6" transform="rotate(0.6 771 234)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.2"/>
+        </g>
+        <text class="s3bH" x="24" y="30">revenue by storefront</text>
+        <text class="s3bS" x="24" y="48">with the arrows</text>
+        <text class="s3bH" x="293" y="44" text-anchor="middle">orders</text>
+        <text class="s3bK" x="293" y="64" text-anchor="middle">K0001, £29.00</text>
+        <text class="s3bH" x="525" y="44" text-anchor="middle">customers</text>
+        <text class="s3bK" x="525" y="64" text-anchor="middle">C125</text>
+        <text class="s3bH" x="757" y="44" text-anchor="middle">regions</text>
+        <text class="s3bK" x="757" y="64" text-anchor="middle">one region, one storefront</text>
+        <text class="s3bL" x="200" y="112">One order in, one order out. £29.00 is counted once. The answer is safe.</text>
+        <text class="s3bH" x="24" y="178">revenue by category</text>
+        <text class="s3bS" x="24" y="196">against an arrow</text>
+        <text class="s3bH" x="293" y="230" text-anchor="middle">orders</text>
+        <text class="s3bK" x="293" y="250" text-anchor="middle">one order</text>
+        <text class="s3bL" x="571" y="185" text-anchor="middle">line 1</text>
+        <text class="s3bL" x="571" y="241" text-anchor="middle">line 2</text>
+        <text class="s3bL" x="571" y="297" text-anchor="middle">line 3</text>
+        <text class="s3bH" x="771" y="210" text-anchor="middle">The compiler stops</text>
+        <text class="s3bL" x="771" y="234" text-anchor="middle">one order would be</text>
+        <text class="s3bL" x="771" y="252" text-anchor="middle">counted three times</text>
+        <text class="s3bL" x="200" y="346">The way out: product_revenue. It starts at order_lines, so every arrow points the right way.</text>
+        <text class="s3bN" x="440" y="382" text-anchor="middle">A path is allowed when every step goes from many to one.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same metric, one split allowed and one refused</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The rule: many to one, at every step<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each order has one customer, and each customer lives in one region. Walk from orders to regions, and one order is still one order. This direction is called <strong>many to one</strong>.</p>
+        <p>Each order has one, two or three lines here. Walk from orders to order lines, and an order turns into several rows. An order of £40 with three lines is now there three times. This is a <strong>fan-out</strong>.</p>
+        <p>So the compiler follows the arrows only. If the split lies in the other direction, it refuses and says why.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What the products say about it<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The dbt documentation has a table of joins. From a foreign key to a primary key is allowed. From a primary key to a foreign key is marked as a fan-out and is not allowed.</p>
+        <p>Snowflake has the same rule in other words: the dimension must have "an equal or lower level of granularity" than the metric.</p>
+        <p>Cube and Looker let the join happen and then count each key once. Session 4 compares the two ways.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Two tables of facts at once<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Subscribers per region and revenue per region, side by side: that needs two tables which both point to regions. Joining them directly multiplies one by the other. This is called a <strong>chasm</strong> or a many-to-many join.</p>
+        <p>The safe way is two queries, one for each metric, both split by region. Then you match the finished rows. The dimension they share, region, is called a <strong>conformed dimension</strong>. The small compiler here answers one metric at a time. In MetricFlow, a query with two metrics from two tables does this for you.</p>
+        <p>For the table design behind it, see <a href="https://phoebefu6.github.io/learn-data-modeling-with-phoebe/courses/b6-dimension-design.html">Data Modeling, dimension design&nbsp;↗</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>In the opening example of its page on symmetric aggregates, Looker shows how a normal join between orders and order items changes a total from $124.84 to $223.44. The SQL is correct. The question it answers is not the one that was asked.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers from a definition and a question to SQL</span>
+      <h2>The compiler only rearranges</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A compiler sounds like magic. Here it is mostly copying. Every part of the finished SQL comes from a line that you wrote in the file, or from the question.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The question average_order_value by region, and the parts of the definition file that become each part of the SQL: the ratio becomes a division of two sums, the filter becomes CASE WHEN, the table becomes FROM, the joins become LEFT JOIN, and the split becomes GROUP BY.">
+        <defs>
+          <filter id="s3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="35" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3cH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s3cN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s3cM { font: 400 11.5px ui-monospace, Menlo, monospace; fill: #142324; }
+          .s3cA { font: 700 11px Inter, sans-serif; fill: #285153; }
+          .s3cK { font: 400 11px Inter, sans-serif; fill: #142324; }
+        </style>
+        <g filter="url(#s3cSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="46" width="346" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="426" y="46" width="430" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <path d="M376 63 L420 63" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s3cAr)"/>
+          <rect x="24" y="94" width="346" height="56" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.8"/>
+          <rect x="426" y="94" width="430" height="56" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.8"/>
+          <path d="M376 122 L420 122" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s3cAr)"/>
+          <rect x="24" y="164" width="346" height="56" rx="6" fill="#ECBA8D" stroke="#6D3709" stroke-width="1.8"/>
+          <rect x="426" y="164" width="430" height="56" rx="6" fill="#ECBA8D" stroke="#6D3709" stroke-width="1.8"/>
+          <path d="M376 192 L420 192" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s3cAr)"/>
+          <rect x="24" y="234" width="346" height="34" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.8"/>
+          <rect x="426" y="234" width="430" height="34" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.8"/>
+          <path d="M376 251 L420 251" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s3cAr)"/>
+          <rect x="24" y="282" width="346" height="56" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="426" y="282" width="430" height="56" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <path d="M376 310 L420 310" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s3cAr)"/>
+          <rect x="24" y="352" width="346" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="426" y="352" width="430" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <path d="M376 369 L420 369" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s3cAr)"/>
+        </g>
+        <text class="s3cA" x="24" y="26">FROM THE FILE</text>
+        <text class="s3cA" x="430" y="26">TO THE SQL</text>
+        <text class="s3cH" x="36" y="67">the split</text>
+        <text class="s3cK" x="178" y="67">by: [region]</text>
+        <text class="s3cM" x="438" y="67">SELECT regions.region,</text>
+        <text class="s3cH" x="36" y="115">the filter, the sum</text>
+        <text class="s3cK" x="178" y="115">agg: sum · expr: goods_value</text>
+        <text class="s3cK" x="178" y="134">filter: status = 'delivered'</text>
+        <text class="s3cM" x="438" y="115">SUM(CASE WHEN orders.status = 'delivered'</text>
+        <text class="s3cM" x="438" y="134">         THEN orders.goods_value END)</text>
+        <text class="s3cH" x="36" y="185">the ratio</text>
+        <text class="s3cK" x="178" y="185">numerator: revenue</text>
+        <text class="s3cK" x="178" y="204">denominator: order_count</text>
+        <text class="s3cM" x="438" y="185">/ NULLIF(COUNT(CASE WHEN ...</text>
+        <text class="s3cM" x="438" y="204">         THEN orders.order_id END), 0)</text>
+        <text class="s3cH" x="36" y="255">the table</text>
+        <text class="s3cK" x="178" y="255">table: orders</text>
+        <text class="s3cM" x="438" y="255">FROM orders</text>
+        <text class="s3cH" x="36" y="303">the joins</text>
+        <text class="s3cK" x="178" y="303">to: customers, on: customer_id</text>
+        <text class="s3cK" x="178" y="322">to: regions, on: region</text>
+        <text class="s3cM" x="438" y="303">LEFT JOIN customers ON ...customer_id</text>
+        <text class="s3cM" x="438" y="322">LEFT JOIN regions ON ...region</text>
+        <text class="s3cH" x="36" y="373">the split, again</text>
+        <text class="s3cK" x="178" y="373">by: [region]</text>
+        <text class="s3cM" x="438" y="373">GROUP BY regions.region</text>
+        <text class="s3cN" x="440" y="418" text-anchor="middle">NULLIF turns a zero into an empty value, so that a region without orders gives no number and no error.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - nothing in the SQL is new, each line comes from a line in the file</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Follow one question through<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Somebody asks for average order value by region. The compiler finds the metric. It is a ratio, so it looks up the two parts. Both live in <code>orders</code>.</p>
+        <p>It needs the region. It looks for a path: orders, customers, regions. All steps are many to one. Then it writes the joins, the two sums, the division and the grouping.</p>
+        <p>The filter sits inside each sum and not in one <code>WHERE</code> at the end. The reason is that two parts of a ratio can have different filters. Refund rate counts refunded orders at the top and shipped orders at the bottom.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why not write a view instead?<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>You could save one query for revenue by region. Then somebody wants it by month, by channel, and by region and month. Ten metrics and five splits already make many views, and each repeats the rule for revenue.</p>
+        <p>A layer keeps one rule and writes the query when somebody asks. The price: the query runs each time, and you depend on the compiler. For a few fixed reports, a view or a table with finished numbers is simpler and still a good choice.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="workshop">
+    <div class="section-kicker">
+      <span class="klabel">The workshop</span>
+      <h2>Write the file and ask it</h2>
+      <span class="tag demo">★ used in the build-along</span>
+    </div>
+    <p class="lede">Edit the text. The page reads it, tests it against the real rows, and answers. The five questions on the left turn to "right" as your file grows.</p>
+
+    <div id="sml-build"></div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Grow the file from one metric to four tables</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">The first draft answers one question of five. Paste four pieces, one at a time, and press <em>Check and run</em> after each. Then read a compiler that fits on one screen.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A request passes four gates before a number comes out. Can the file be read? Is every key free of repeats in the real rows? Does each step of the path go from many to one? Then write the SQL and run it. Each gate that says no returns a sentence, not a number.">
+        <defs>
+          <filter id="s3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="47" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s3dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s3dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s3dH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s3dB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s3dV { font: 800 17px Inter, sans-serif; fill: #1E3D3E; }
+          .s3dN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s3dK { font: 400 11px Inter, sans-serif; fill: #142324; }
+        </style>
+        <g filter="url(#s3dSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="50" width="176" height="96" rx="6" transform="rotate(-0.6 112 98)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M206 98 L234 98" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3dAr)"/>
+          <path d="M112 152 L112 190" fill="none" stroke="#6D3709" stroke-width="2" marker-end="url(#s3dAr)"/>
+          <rect x="28" y="196" width="168" height="46" rx="6" transform="rotate(0.5 112 219)" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="240" y="50" width="176" height="96" rx="6" transform="rotate(0.5 328 98)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M422 98 L450 98" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3dAr)"/>
+          <path d="M328 152 L328 190" fill="none" stroke="#6D3709" stroke-width="2" marker-end="url(#s3dAr)"/>
+          <rect x="244" y="196" width="168" height="46" rx="6" transform="rotate(-0.4 328 219)" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="456" y="50" width="176" height="96" rx="6" transform="rotate(-0.5 544 98)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.2"/>
+          <path d="M638 98 L666 98" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s3dAr)"/>
+          <path d="M544 152 L544 190" fill="none" stroke="#6D3709" stroke-width="2" marker-end="url(#s3dAr)"/>
+          <rect x="460" y="196" width="168" height="46" rx="6" transform="rotate(0.4 544 219)" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="672" y="50" width="176" height="96" rx="6" transform="rotate(0.6 760 98)" fill="#C1E0E1" stroke="#285153" stroke-width="2.2"/>
+          <path d="M760 152 L760 184" fill="none" stroke="#142324" stroke-width="2.2" marker-end="url(#s3dAr)"/>
+        </g>
+        <text class="s3dH" x="40" y="78">1 · Read the file</text>
+        <text class="s3dK" x="40" y="102">spaces, names,</text>
+        <text class="s3dK" x="40" y="119">missing lines</text>
+        <text class="s3dB" x="122" y="176">no</text>
+        <text class="s3dK" x="112" y="224" text-anchor="middle">line 12: ...</text>
+        <text class="s3dH" x="256" y="78">2 · Test the keys</text>
+        <text class="s3dK" x="256" y="102">count the rows,</text>
+        <text class="s3dK" x="256" y="119">count the values</text>
+        <text class="s3dB" x="338" y="176">no</text>
+        <text class="s3dK" x="328" y="224" text-anchor="middle">744 rows, 489 values</text>
+        <text class="s3dH" x="472" y="78">3 · Find the path</text>
+        <text class="s3dK" x="472" y="102">many to one</text>
+        <text class="s3dK" x="472" y="119">at every step</text>
+        <text class="s3dB" x="554" y="176">no</text>
+        <text class="s3dK" x="544" y="224" text-anchor="middle">would repeat rows</text>
+        <text class="s3dH" x="688" y="78">4 · Write and run</text>
+        <text class="s3dK" x="688" y="102">one query,</text>
+        <text class="s3dK" x="688" y="119">one answer</text>
+        <text class="s3dV" x="760" y="208" text-anchor="middle">£31.72</text>
+        <text class="s3dN" x="440" y="280" text-anchor="middle">A layer that explains why it says no is worth more than one that always has a number.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the order of the checks: cheap ones first, and no number until all of them pass</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Add three metrics.</strong> Paste this at the very end of the file. Now three questions of five are answered.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · at the end of the file</span>  - name: order_count
+    description: Delivered orders.
+    owner: Operations
+    table: orders
+    agg: count
+    filter: status = 'delivered'
+  - name: average_order_value
+    description: Revenue divided by delivered orders.
+    owner: Finance
+    type: ratio
+    numerator: revenue
+    denominator: order_count
+  - name: active_customers
+    description: Different customers with a delivered order.
+    owner: Marketing
+    table: orders
+    agg: count_distinct
+    expr: customer_id
+    filter: status = 'delivered'</div>
+      </div>
+      <div class="step">
+        <p><strong>Add the way to the region.</strong> Paste this directly under the line <code>dimensions: [channel]</code>. Four questions are answered. Open the SQL for revenue by region and find the two joins.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · under dimensions: [channel]</span>    joins:
+      - to: customers
+        on: customer_id
+  - name: customers
+    key: customer_id
+    joins:
+      - to: regions
+        on: region
+  - name: regions
+    key: region
+    dimensions: [region, storefront]</div>
+      </div>
+      <div class="step">
+        <p><strong>Add the order lines.</strong> Paste the first piece under the line <code>dimensions: [region, storefront]</code> and the second at the very end. All five are answered.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · under dimensions: [region, storefront]</span>  - name: order_lines
+    joins:
+      - to: orders
+        on: order_id
+      - to: products
+        on: product_id
+  - name: products
+    key: product_id
+    dimensions: [category]</div>
+        <div class="prompt-box good"><span class="label">★ Step 3 · at the end of the file</span>  - name: product_revenue
+    description: Revenue at line level. Use it to split revenue by category.
+    owner: Finance
+    table: order_lines
+    agg: sum
+    expr: amount
+    filter: delivered = 1</div>
+      </div>
+      <div class="step">
+        <p><strong>Break it on purpose.</strong> Add the line <code>key: order_id</code> under <code>- name: order_lines</code>, with four spaces in front. Read the message. Remove it again. Then ask for <code>revenue</code> split by <code>category</code> and read that message too.</p>
+      </div>
+      <div class="step">
+        <p><strong>Read a compiler.</strong> Save this as <code>layer.py</code> and run it. The whole idea is in the function <code>path</code>: it only walks from many to one.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · a compiler in Python (constructed rows)</span>import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE customers (customer_id, region);
+INSERT INTO customers VALUES ('C1','London'), ('C2','Tokyo');
+CREATE TABLE orders (order_id, customer_id, status, goods);
+INSERT INTO orders VALUES ('A1','C1','delivered',30), ('A2','C2','delivered',45),
+                          ('A3','C2','refunded',20), ('A4','C1','delivered',15);
+CREATE TABLE order_lines (order_id, category, amount);
+INSERT INTO order_lines VALUES ('A1','Tins',10), ('A1','Teaware',20), ('A2','Tins',45),
+                               ('A3','Tins',20), ('A4','Tins',15);""")
+
+JOINS = {"orders": [("customers", "customer_id")], "order_lines": [("orders", "order_id")]}
+SPLITS = {"region": "customers", "category": "order_lines"}
+METRICS = {
+  "revenue":     ("orders", "SUM(goods)", "orders.status = 'delivered'"),
+  "line_amount": ("order_lines", "SUM(amount)", "orders.status = 'delivered'"),
+}
+
+def path(start, goal):
+    """Walk many to one only. Returns the joins on the way, or None."""
+    if start == goal:
+        return []
+    for table, key in JOINS.get(start, []):
+        rest = path(table, goal)
+        if rest is not None:
+            return [(table, key)] + rest
+
+def compile_sql(metric, by):
+    table, formula, where = METRICS[metric]
+    joins = []
+    for goal in (SPLITS[by], "orders"):
+        steps = path(table, goal)
+        if steps is None:
+            return None, f"{metric} by {by}: refused, the way from {table} to {goal} would repeat rows"
+        joins += [s for s in steps if s not in joins]
+    sql = f"SELECT {by}, {formula} FROM {table}"
+    for t, key in joins:
+        sql += f" JOIN {t} USING ({key})"
+    return sql + f" WHERE {where} GROUP BY {by}", None
+
+for metric, by in [("revenue", "region"), ("revenue", "category"), ("line_amount", "category")]:
+    sql, problem = compile_sql(metric, by)
+    print(problem or sql)
+    if sql:
+        print("  ", db.execute(sql).fetchall())</div>
+        <div class="prompt-box"><span class="label">What it prints</span>SELECT region, SUM(goods) FROM orders JOIN customers USING (customer_id) WHERE orders.status = 'delivered' GROUP BY region
+   [('London', 45), ('Tokyo', 45)]
+revenue by category: refused, the way from orders to order_lines would repeat rows
+SELECT category, SUM(amount) FROM order_lines JOIN orders USING (order_id) WHERE orders.status = 'delivered' GROUP BY category
+   [('Teaware', 20), ('Tins', 70)]</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">45 min</span>
+    </div>
+    <ol>
+      <li><strong>Draw your own map.</strong> Take five tables from work. Write the grain in each box. Draw an arrow for each join, from many to one.</li>
+      <li><strong>Test three keys.</strong> For each, count the rows and count the different values. Do they match?</li>
+      <li><strong>Find one report that walks against an arrow.</strong> What does it do about the repeated rows?</li>
+      <li><strong>Extend <code>layer.py</code></strong> with a new split, <code>status</code>, that lives in <code>orders</code>. You need one new entry and no new function.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · The file says that order_id is the key of order_lines. The table has 744 rows and 489 different order ids. What is wrong?</p>
+      <button class="qopt" type="button">A · The table is too small</button>
+      <button class="qopt" type="button">B · order_id should be a number</button>
+      <button class="qopt" type="button">C · The key repeats, so it does not name one row</button>
+      <button class="qopt" type="button">D · Nothing</button>
+      <p class="qwhy">A key must not repeat. If the layer trusts a false key, joins to that table repeat rows and no error appears. Count rows and values to test it.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Which split of revenue, which lives in orders, is safe?</p>
+      <button class="qopt" type="button">A · By region, through customers</button>
+      <button class="qopt" type="button">B · By product category, through order lines</button>
+      <button class="qopt" type="button">C · By product, through order lines</button>
+      <button class="qopt" type="button">D · None of them</button>
+      <p class="qwhy">Each order has one customer, and each customer one region. An order can have several lines, so the other two walks go against the arrow.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Why does the filter sit inside each sum and not in one WHERE?</p>
+      <button class="qopt" type="button">A · It runs faster</button>
+      <button class="qopt" type="button">B · SQL does not allow WHERE with a join</button>
+      <button class="qopt" type="button">C · It is only a matter of style</button>
+      <button class="qopt" type="button">D · The two parts of a ratio can need different filters</button>
+      <p class="qwhy">Refund rate counts refunded orders at the top and shipped orders at the bottom. One WHERE for both would destroy one of the two counts.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Every check, query and answer in the workshop</span><span class="note">Computed in your browser. SQLite and DuckDB give the same answers to the SQL</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Allowed joins, fan-out and chasm</span><span class="note"><a href="https://docs.getdbt.com/docs/build/join-logic">dbt docs, join logic&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Equal or lower granularity</span><span class="note"><a href="https://docs.snowflake.com/en/user-guide/views-semantic/querying">Snowflake docs, querying semantic views&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Primary keys and relationships</span><span class="note"><a href="https://docs.cube.dev/reference/data-modeling/joins">Cube docs, joins&nbsp;↗</a>, <a href="https://docs.cloud.google.com/looker/docs/best-practices/how-to-use-the-relationship-parameter-correctly">Looker docs, the relationship parameter&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The totals $124.84 and $223.44</span><span class="note"><a href="https://docs.cloud.google.com/looker/docs/best-practices/understanding-symmetric-aggregates">Looker docs, symmetric aggregates&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The file format and the small compiler</span><span class="note">Made for teaching. A real product also handles time zones, caching, access rights and much more</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Kettle &amp; Co, its tables and rows</span><span class="note">Constructed</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Grain</b><span>What one row stands for. Write it down for each table.</span></div>
+      <div class="cheat-item"><b>Key</b><span>Names one row, never repeats. Test it on real rows.</span></div>
+      <div class="cheat-item"><b>Direction</b><span>Many to one is safe. The other way repeats rows.</span></div>
+      <div class="cheat-item"><b>Path</b><span>Safe only if every step is safe.</span></div>
+      <div class="cheat-item"><b>Compiler</b><span>Rearranges your lines into SQL. It adds nothing.</span></div>
+      <div class="cheat-item"><b>Refusal</b><span>A sentence that says why, and never a number.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Your layer works on five tables. At work you will use a product. In session 4 you see the same file in the words of dbt, Cube and LookML. Then you try hard to get wrong numbers out of it.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-semantic-layer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="02-what-a-metric-definition-holds.html">← Prev: What a metric definition holds</a> &nbsp;·&nbsp; <a href="04-dbt-cube-and-lookml-compared.html">Next: dbt, Cube and LookML compared →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/sml-rows.js?v=2"></script>
+<script src="../assets/sml-live.js?v=2"></script>
+<script src="../assets/sml-widgets.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

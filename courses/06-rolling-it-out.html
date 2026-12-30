@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 6 of 6. Move ten reports onto one semantic layer, one number at a time. Compare four rollout plans, run old and new side by side, explain every difference, and keep the definitions alive after the launch.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Rolling it out without a rebuild - learn semantic layer with phoebe">
+<meta property="og:description" content="Session 6 of 6. Rebuild first and nobody sees a result for eight weeks. Move one number at a time and 89 of 145 readers have it after four.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/courses/06-rolling-it-out.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rolling it out without a rebuild - learn semantic layer with phoebe">
+<meta name="twitter:description" content="Session 6 of 6. One number at a time, with every difference explained.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 6 · Rolling it out without a rebuild - learn semantic layer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-semantic-layer-with-phoebe</a> / Session 6 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Semantic Layer with Phoebe · Session 6 of 6</div>
+    <h1>Rolling it out <span class="accent">without a rebuild</span></h1>
+    <p class="sub">You do not have to clean everything first. Move one number, with its owner, into one report that many people read. Run old and new side by side until you can explain every pound of the difference. Then take the next one.</p>
+    <div class="chip-row">
+      <span class="chip level">🔴 Advanced</span>
+      <span class="chip audience">Data leads and metric owners</span>
+      <span class="chip audience">A little Python in the build-along</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Order, parity, ownership</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: plan and check</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">You can build a layer and you know its traps. The hard part is left: other people's reports. The ten reports of Kettle &amp; Co, their readers and the hours for each step are constructed. The arithmetic is real, and you can try your own order on the page.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You have a rollout order that you can defend. You can run a parity check and say when a report is ready. You know what needs a gate and what does not.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers four plans for ten reports</span>
+      <h2>Which number first?</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Kettle &amp; Co has ten reports and 145 readers. Two people can spend 12 hours a week, together, on moving them. What should they do first? The tempting answer is to clean up all tables before anything else.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Readers who see the agreed number, week by week, for four plans. Most-read first: the first report moves in week 2, 89 readers after four weeks, all 145 in week 7. Quiet corners first: first report in week 1, 45 readers after four weeks. Define everything first: first report in week 3, 90 readers after four weeks. Rebuild first: nobody until week 8, all in week 12.">
+        <defs>
+          <filter id="s6aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s6aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s6aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s6aL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s6aS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s6aN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s6aA { font: 700 11px Inter, sans-serif; fill: #285153; }
+        </style>
+        <g filter="url(#s6aSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M70 340 L694 340" fill="none" stroke="#E6EFF0" stroke-width="1.4"/>
+          <path d="M70 242.5 L694 242.5" fill="none" stroke="#E6EFF0" stroke-width="1.4"/>
+          <path d="M70 145 L694 145" fill="none" stroke="#E6EFF0" stroke-width="1.4"/>
+          <path d="M70 57.25 L694 57.25" fill="none" stroke="#E6EFF0" stroke-width="1.4"/>
+          <path d="M70 340 L486.0 340.0 L486.0 258.1 L507.7 258.1 L507.7 197.7 L520.7 197.7 L520.7 164.5 L542.3 164.5 L542.3 137.2 L564.0 137.2 L564.0 113.8 L590.0 113.8 L590.0 96.2 L598.7 96.2 L598.7 80.7 L633.3 80.7 L633.3 68.9 L650.7 68.9 L650.7 59.2 L676.7 59.2 L676.7 57.2" fill="none" stroke="#991B1B" stroke-width="2.4"/>
+          <path d="M70 340 L104.7 340.0 L104.7 338.1 L130.7 338.1 L130.7 328.3 L156.7 328.3 L156.7 312.7 L195.7 312.7 L195.7 285.4 L234.7 285.4 L234.7 252.2 L312.7 252.2 L312.7 191.8 L338.7 191.8 L338.7 174.2 L373.3 174.2 L373.3 162.6 L395.0 162.6 L395.0 80.7 L416.7 80.7 L416.7 57.2" fill="none" stroke="#3F6869" stroke-width="2.2" stroke-dasharray="2 6"/>
+          <path d="M70 340 L226.0 340.0 L226.0 258.1 L247.7 258.1 L247.7 197.7 L260.7 197.7 L260.7 164.5 L282.3 164.5 L282.3 137.2 L304.0 137.2 L304.0 113.8 L330.0 113.8 L330.0 96.2 L338.7 96.2 L338.7 80.7 L373.3 80.7 L373.3 68.9 L390.7 68.9 L390.7 59.2 L416.7 59.2 L416.7 57.2" fill="none" stroke="#6D3709" stroke-width="2.2" stroke-dasharray="10 6"/>
+          <path d="M70 340 L139.3 340.0 L139.3 328.3 L169.7 328.3 L169.7 246.4 L195.7 246.4 L195.7 244.4 L239.0 244.4 L239.0 184.0 L265.0 184.0 L265.0 166.5 L304.0 166.5 L304.0 133.3 L351.7 133.3 L351.7 106.0 L369.0 106.0 L369.0 96.2 L408.0 96.2 L408.0 72.9 L416.7 72.9 L416.7 57.2" fill="none" stroke="#1E3D3E" stroke-width="3.6"/>
+          <path d="M706 92 L748 92" fill="none" stroke="#1E3D3E" stroke-width="3.6"/>
+          <path d="M706 148 L748 148" fill="none" stroke="#6D3709" stroke-width="2.2" stroke-dasharray="10 6"/>
+          <path d="M706 204 L748 204" fill="none" stroke="#3F6869" stroke-width="2.2" stroke-dasharray="2 6"/>
+          <path d="M706 260 L748 260" fill="none" stroke="#991B1B" stroke-width="2.4"/>
+        </g>
+        <text class="s6aS" x="60" y="344" text-anchor="end">0</text>
+        <text class="s6aS" x="60" y="246.5" text-anchor="end">50</text>
+        <text class="s6aS" x="60" y="149" text-anchor="end">100</text>
+        <text class="s6aS" x="60" y="61.25" text-anchor="end">145</text>
+        <text class="s6aS" x="70" y="360" text-anchor="middle">week 0</text>
+        <text class="s6aS" x="174" y="360" text-anchor="middle">week 2</text>
+        <text class="s6aS" x="278" y="360" text-anchor="middle">week 4</text>
+        <text class="s6aS" x="382" y="360" text-anchor="middle">week 6</text>
+        <text class="s6aS" x="486" y="360" text-anchor="middle">week 8</text>
+        <text class="s6aS" x="590" y="360" text-anchor="middle">week 10</text>
+        <text class="s6aS" x="694" y="360" text-anchor="middle">week 12</text>
+        <text class="s6aA" x="24" y="24">READERS WHO SEE THE AGREED NUMBER, OF 145</text>
+        <text class="s6aL" x="706" y="112">Most-read numbers first</text>
+        <text class="s6aS" x="706" y="128">538 reader-weeks waited</text>
+        <text class="s6aL" x="706" y="168">Define everything, then move</text>
+        <text class="s6aS" x="706" y="184">564</text>
+        <text class="s6aL" x="706" y="224">Quiet corners first</text>
+        <text class="s6aS" x="706" y="240">676</text>
+        <text class="s6aL" x="706" y="280">Rebuild the tables first</text>
+        <text class="s6aS" x="706" y="296">1,289</text>
+        <text class="s6aN" x="440" y="392" text-anchor="middle">Ten constructed reports, twelve hours of work a week. Reader-weeks: readers times the weeks they still wait.</text>
+        <text class="s6aN" x="440" y="412" text-anchor="middle">Hours for each step are assumed. With other hours, the order of the plans can change.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the rebuild line stays at zero for eight weeks</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Compare the four plans<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <div class="tablescroll"><table class="clean">
+          <tr><th>Plan</th><th>First report moves</th><th>After 4 weeks</th><th>All done</th><th>Reader-weeks on old numbers</th></tr>
+          <tr><td>Most-read numbers first</td><td>week 2</td><td>89 of 145</td><td>week 7</td><td>538</td></tr>
+          <tr><td>Define everything, then move</td><td>week 3</td><td>90 of 145</td><td>week 7</td><td>564</td></tr>
+          <tr><td>Quiet corners first</td><td>week 1</td><td>45 of 145</td><td>week 7</td><td>676</td></tr>
+          <tr><td>Rebuild the tables first</td><td>week 8</td><td>0 of 145</td><td>week 12</td><td>1,289</td></tr>
+        </table></div>
+        <p>A reader-week is one reader waiting one week. It is a rough measure of how long people work with numbers that do not match.</p>
+        <p>The first three plans need the same 80 hours. The rebuild adds 60 more, and for eight weeks nobody can see any result. That is when such projects lose their support.</p>
+      </div>
+    </details>
+
+    <div id="sml-roll"></div>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What if agreeing takes longer?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>It usually does. Set the widget to <em>twice as long</em>. Moving the most-read number first now costs 763 reader-weeks. Defining all ten first costs 951, and no report moves before week 6.</p>
+        <p>So the more you doubt your own estimate, the more you gain from finishing one number at a time. If your estimates are good, the two plans are close: 538 and 564.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Is most-read first the best order?<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>No, not exactly. We tried all 5,040 orders of the seven metrics. The best one needs 486 reader-weeks and starts with <code>active_customers</code>. It wins because it opens the marketing dashboard and the board pack early. Try to find it under <em>My own order</em>.</p>
+        <p>But a plan that is 10% better on paper is not the point. The hours and readers here are assumed. A simple rule that you can explain in one sentence is easier to defend.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers old and new side by side</span>
+      <h2>Do not switch on trust</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The first number is defined. Now the marketing dashboard will show £3,291.56 for October, and yesterday it showed £4,382.25. If nobody explains this, the new number is the one that people will distrust.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Old dashboard query and the layer run side by side for October. Old: 4,382.25 pounds. New: 3,291.56. The difference of 1,090.69 is split into 248.50 for delivery fees, 842.19 for refunded and cancelled orders and 0.00 left without an explanation.">
+        <defs>
+          <filter id="s6bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s6bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s6bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s6bH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s6bL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s6bS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s6bV { font: 800 17px Inter, sans-serif; fill: #1E3D3E; }
+          .s6bN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s6bK { font: 400 11px Inter, sans-serif; fill: #142324; }
+        </style>
+        <g filter="url(#s6bSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="50" width="190" height="92" rx="6" transform="rotate(-0.5 119 96)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="24" y="210" width="190" height="92" rx="6" transform="rotate(0.5 119 256)" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <path d="M220 96 L296 150" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s6bAr)"/>
+          <path d="M220 256 L296 202" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s6bAr)"/>
+          <circle cx="340" cy="176" r="42" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.4"/>
+          <path d="M388 176 L440 176" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s6bAr)"/>
+          <rect x="448" y="34" width="408" height="284" rx="6" transform="rotate(0.2 652 176)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <rect x="466" y="76" width="372" height="54" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="466" y="142" width="372" height="54" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M466 214 L838 214" fill="none" stroke="#142324" stroke-width="1.6"/>
+          <rect x="466" y="226" width="372" height="70" rx="6" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.2"/>
+        </g>
+        <text class="s6bH" x="36" y="71">old dashboard query</text>
+        <text class="s6bK" x="36" y="89">keeps running</text>
+        <text class="s6bK" x="36" y="109">£4,382.25</text>
+        <text class="s6bH" x="36" y="231">the layer</text>
+        <text class="s6bK" x="36" y="249">same month, same split</text>
+        <text class="s6bK" x="36" y="269">£3,291.56</text>
+        <text class="s6bH" x="340" y="172" text-anchor="middle">compare</text>
+        <text class="s6bK" x="340" y="188" text-anchor="middle">£1,090.69</text>
+        <text class="s6bH" x="466" y="60">Explain the difference</text>
+        <text class="s6bL" x="480" y="98">Delivery fees</text>
+        <text class="s6bS" x="480" y="116">the new number leaves them out, on purpose</text>
+        <text class="s6bH" x="824" y="108" text-anchor="end">£248.50</text>
+        <text class="s6bL" x="480" y="164">Refunded and cancelled orders</text>
+        <text class="s6bS" x="480" y="182">the new number leaves them out, on purpose</text>
+        <text class="s6bH" x="824" y="174" text-anchor="end">£842.19</text>
+        <text class="s6bH" x="480" y="252">Not explained</text>
+        <text class="s6bK" x="480" y="272">if this is not zero, do not switch yet</text>
+        <text class="s6bV" x="824" y="266" text-anchor="end">£0.00</text>
+        <text class="s6bN" x="440" y="350" text-anchor="middle">The two numbers do not have to match. They have to differ for reasons that you can name.</text>
+        <text class="s6bN" x="440" y="372" text-anchor="middle">Do it for the total and for at least one split. A right total can hide wrong rows.</text>
+        <text class="s6bN" x="440" y="394" text-anchor="middle">Values from the constructed orders of Kettle &amp; Co.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the switch is allowed when the last line says zero</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The parity check<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Run both queries for some weeks. Do not ask whether they match. Ask whether you can <strong>name every part of the difference</strong>.</p>
+        <p>Write each reason as its own query. Delivery fees: £248.50. Refunded and cancelled orders: £842.19. Left over: nothing. Now you can switch, and you can send the readers a note with three lines.</p>
+        <p>Sometimes something is left. Then you have found a mistake in the old report, in the new definition or in the data. In all three cases you want to know before the switch.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Write the note before the switch<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>"From Monday, revenue on this page leaves out delivery fees and orders that were refunded or cancelled. October changes from £4,382.25 to £3,291.56. Finance owns this definition. Questions go to the layer team."</p>
+        <p>Show the old number next to the new one for a month. Then remove it, on a date that you announced.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>When the old report was right<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>It happens. The report may be ten years old and may contain a rule that everybody forgot, such as leaving out test orders. If the parity check finds one, add it to the definition and thank the author.</p>
+        <p>Changing a table that others read needs the same care. See <a href="https://phoebefu6.github.io/learn-data-contracts-with-phoebe/">Data Contracts&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers owners, changes and lock-in</span>
+      <h2>Keep it alive after the launch</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A layer with ten good definitions is useful for a year. Then somebody needs an eleventh in a hurry, and somebody else edits the second. What happens next decides whether you still have one number in three years.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The way of one definition change. Somebody proposes it in a text file. The owner says yes or no. The parity check shows which numbers move and by how much. Readers get a note with the date. The old name stays for a while and is then removed. The owner of the metric sits above, the layer team below.">
+        <defs>
+          <filter id="s6cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s6cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s6cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s6cH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s6cL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s6cB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s6cN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s6cK { font: 400 11px Inter, sans-serif; fill: #142324; }
+        </style>
+        <g filter="url(#s6cSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="106" width="146" height="92" rx="6" transform="rotate(-0.8 97 152)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M174 152 L190 134" fill="none" stroke="#142324" stroke-width="2.2" marker-end="url(#s6cAr)"/>
+          <rect x="194" y="88" width="146" height="92" rx="6" transform="rotate(0.6 267 134)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M344 134 L360 116" fill="none" stroke="#142324" stroke-width="2.2" marker-end="url(#s6cAr)"/>
+          <rect x="364" y="70" width="146" height="92" rx="6" transform="rotate(-0.4 437 116)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.2"/>
+          <path d="M514 116 L530 134" fill="none" stroke="#142324" stroke-width="2.2" marker-end="url(#s6cAr)"/>
+          <rect x="534" y="88" width="146" height="92" rx="6" transform="rotate(0.6 607 134)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M684 134 L700 152" fill="none" stroke="#142324" stroke-width="2.2" marker-end="url(#s6cAr)"/>
+          <rect x="704" y="106" width="146" height="92" rx="6" transform="rotate(-0.8 777 152)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <rect x="24" y="254" width="832" height="64" rx="6" transform="rotate(0.1 440 286)" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.6"/>
+        </g>
+        <text class="s6cH" x="38" y="131">1 · Propose</text>
+        <text class="s6cK" x="38" y="154">edit the file,</text>
+        <text class="s6cK" x="38" y="171">say why</text>
+        <text class="s6cB" x="97" y="220" text-anchor="middle">anyone</text>
+        <text class="s6cH" x="208" y="113">2 · Check</text>
+        <text class="s6cK" x="208" y="136">old against new,</text>
+        <text class="s6cK" x="208" y="153">by split</text>
+        <text class="s6cB" x="267" y="202" text-anchor="middle">the machine</text>
+        <text class="s6cH" x="378" y="95">3 · Decide</text>
+        <text class="s6cK" x="378" y="118">yes or no,</text>
+        <text class="s6cK" x="378" y="135">within a week</text>
+        <text class="s6cB" x="437" y="184" text-anchor="middle">the owner</text>
+        <text class="s6cH" x="548" y="113">4 · Tell</text>
+        <text class="s6cK" x="548" y="136">what moves,</text>
+        <text class="s6cK" x="548" y="153">from which day</text>
+        <text class="s6cB" x="607" y="202" text-anchor="middle">the layer team</text>
+        <text class="s6cH" x="718" y="131">5 · Retire</text>
+        <text class="s6cK" x="718" y="154">remove the old</text>
+        <text class="s6cK" x="718" y="171">name later</text>
+        <text class="s6cB" x="777" y="220" text-anchor="middle">the layer team</text>
+        <text class="s6cH" x="40" y="280">What goes through this path</text>
+        <text class="s6cL" x="40" y="300">a new filter · another date · another table · a new name</text>
+        <text class="s6cH" x="500" y="280">What does not</text>
+        <text class="s6cL" x="500" y="300">a new chart · a new split · a one-off question</text>
+        <text class="s6cN" x="440" y="350" text-anchor="middle">If every small question needs this path, people will go back to their own spreadsheets.</text>
+        <text class="s6cN" x="440" y="372" text-anchor="middle">Splits and filters stay free. Only the meaning has a gate.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one metric, one owner, one path for every change</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>A gate for meaning, freedom for the rest<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>One owner for each metric.</strong> Finance owns revenue. Operations owns refund rate. The owner decides about the meaning, not about the SQL.</p>
+        <p><strong>One path for each change.</strong> The definition is a text file, so a change can be proposed, checked and accepted like any other change to code. The parity check runs before the owner decides.</p>
+        <p><strong>No gate for questions.</strong> A new split or a new chart needs no permission. If it does, people go back to private spreadsheets, and you have three numbers again.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Can you take your definitions with you?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each product has its own file format. Moving from one to another means translating, as you saw in session 4. The decisions move easily. The syntax does not.</p>
+        <p>There is an attempt at a common format. It started as Open Semantic Interchange. It is now called Apache Ossie and is in the incubator of the Apache Software Foundation. The latest released version of its specification that we could find is 0.1.1, from December 2025. A 0.3.0 is marked as a draft. Some articles write about a version 1.0. The project's own version history does not list one. It is worth watching, and too early to depend on.</p>
+        <p>What you can do today: keep the definitions in plain text files, in a place that you own, with the meaning in words next to the code.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>When to stop<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Not every number belongs in the layer. A question that comes up once can stay in a notebook. A report with one reader can be switched off. In the plan above, "Old campaign page" has one reader and costs six hours. Ask that reader first.</p>
+        <p>For ownership of data across a whole company, see <a href="https://phoebefu6.github.io/learn-data-governance-with-phoebe/">Data Governance&nbsp;↗</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>Airbnb took the slow way with Minerva. In an interview, Robert Chang says that the work began in 2017 with one engineer, not even full time. In 2018 the team worked with the people who owned company-level reporting as first users. In 2019 it made the system more solid and added an interface for other tools. In 2020 it reached wide use. A summary of the interview speaks of more than 12,000 metrics. He also says that good standard tables, built first, take you a long way.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Plan the move and run one parity check</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First you plan with the widget. Then you compare an old report with a new definition, and you find one region that is not ready.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parity check for two regions. London: old 82, new 60, difference 22. Fees explain 7 and refunds explain 15, nothing is left. Tokyo: old 112, new 90, difference 22. Fees explain 7, refunds explain 0, and 15 is left. Do not switch.">
+        <defs>
+          <filter id="s6dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s6dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s6dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s6dH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s6dS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s6dB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s6dN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s6dR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s6dSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="170" y="74" width="377.2" height="28" rx="3" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="170" y="118" width="276" height="28" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <rect x="446" y="118" width="32.2" height="28" rx="3" fill="#FCF3EB" stroke="#6D3709" stroke-width="2"/>
+          <rect x="478.2" y="118" width="69" height="28" rx="3" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <rect x="724" y="84" width="132" height="50" rx="6" transform="rotate(0.6 790 109)" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <rect x="170" y="220" width="515.2" height="28" rx="3" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="170" y="264" width="414" height="28" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <rect x="584" y="264" width="32.2" height="28" rx="3" fill="#FCF3EB" stroke="#6D3709" stroke-width="2"/>
+          <rect x="616.2" y="264" width="69" height="28" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <rect x="724" y="230" width="132" height="50" rx="6" transform="rotate(-0.6 790 255)" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+        </g>
+        <text class="s6dH" x="24" y="64">London</text>
+        <text class="s6dS" x="24" y="92">old report</text>
+        <text class="s6dS" x="24" y="136">the layer, plus reasons</text>
+        <text class="s6dH" x="182" y="93">82</text>
+        <text class="s6dH" x="182" y="137">60</text>
+        <text class="s6dB" x="462.1" y="137" text-anchor="middle">7</text>
+        <text class="s6dS" x="462.1" y="164" text-anchor="middle">fee</text>
+        <text class="s6dH" x="512.7" y="137" text-anchor="middle">15</text>
+        <text class="s6dS" x="512.7" y="164" text-anchor="middle">refund</text>
+        <text class="s6dH" x="790" y="114" text-anchor="middle">ready</text>
+        <text class="s6dH" x="24" y="210">Tokyo</text>
+        <text class="s6dS" x="24" y="238">old report</text>
+        <text class="s6dS" x="24" y="282">the layer, plus reasons</text>
+        <text class="s6dH" x="182" y="239">112</text>
+        <text class="s6dH" x="182" y="283">90</text>
+        <text class="s6dB" x="600.1" y="283" text-anchor="middle">7</text>
+        <text class="s6dS" x="600.1" y="310" text-anchor="middle">fee</text>
+        <text class="s6dR" x="650.7" y="283" text-anchor="middle">15</text>
+        <text class="s6dS" x="650.7" y="310" text-anchor="middle">not explained</text>
+        <text class="s6dR" x="790" y="260" text-anchor="middle">wait</text>
+        <text class="s6dN" x="440" y="350" text-anchor="middle">The total difference looks the same in both regions. The check has to look inside.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - both regions differ by 22, only one of them is ready</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Guess, then compare.</strong> Which plan has the lowest number of reader-weeks? Go through all four in the widget. Then set the effort to three times as long and look again.</p>
+      </div>
+      <div class="step">
+        <p><strong>Beat the plan.</strong> Choose <em>My own order</em> and click the seven metrics. Can you get below 538? The best possible is 486.</p>
+      </div>
+      <div class="step">
+        <p><strong>Check the parity.</strong> Save this as <code>parity.py</code> and run it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · old report against new definition (constructed)</span>import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE orders (order_id, region, status, goods, fee);
+INSERT INTO orders VALUES ('A1','London','delivered',25,3.5), ('A2','London','delivered',35,0),
+  ('A3','London','refunded',15,3.5), ('A4','Tokyo','delivered',50,3.5), ('A5','Tokyo','delivered',40,3.5);
+CREATE TABLE old_report (region, revenue);
+INSERT INTO old_report VALUES ('London',82), ('Tokyo',112);""")
+
+def by_region(sql):
+    return dict(db.execute(sql).fetchall())
+
+old = by_region("SELECT region, revenue FROM old_report")
+new = by_region("SELECT region, SUM(goods) FROM orders WHERE status = 'delivered' GROUP BY region")
+
+# each reason is a query of its own: what did the old report include that the new one leaves out?
+reasons = {
+  "delivery fees": by_region("SELECT region, SUM(fee) FROM orders GROUP BY region"),
+  "refunded orders": by_region("SELECT region, SUM(goods) FROM orders WHERE status = 'refunded' GROUP BY region"),
+}
+for region in old:
+    left = old[region] - new[region]
+    print(f"{region}: old {old[region]:.2f}, new {new[region]:.2f}, difference {left:.2f}")
+    for name, found in reasons.items():
+        left -= found.get(region, 0)
+        print(f"   {name:16} {found.get(region, 0):6.2f}")
+    print(f"   {'not explained':16} {left:6.2f}   {'READY' if abs(left) &lt; 0.005 else 'WAIT'}")</div>
+        <div class="prompt-box"><span class="label">What it prints</span>London: old 82.00, new 60.00, difference 22.00
+   delivery fees      7.00
+   refunded orders   15.00
+   not explained      0.00   READY
+Tokyo: old 112.00, new 90.00, difference 22.00
+   delivery fees      7.00
+   refunded orders    0.00
+   not explained     15.00   WAIT</div>
+      </div>
+      <div class="step">
+        <p><strong>Find the missing 15.</strong> Tokyo has £15 that no reason explains. Write down three things you would look at. For example: an order that was moved to another region, a refund that was booked by hand, an old report that was not loaded again.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write your plan on one page.</strong> Five lines: the first metric, its owner, the first report, the reasons you expect in the parity check, and the date of the switch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>After tonight</h2>
+      <span class="tag exercise">60 min</span>
+    </div>
+    <ol>
+      <li><strong>List your ten most-read reports</strong> with the number of readers and the metrics in each. Most BI tools can show the readers.</li>
+      <li><strong>Choose the first metric.</strong> Which one opens the most readers for the least work?</li>
+      <li><strong>Run one parity check</strong> for last month, for the total and one split. Write each reason as a query.</li>
+      <li><strong>Ask one owner</strong> to sign the first definition. Send the readers a note with three lines before you switch.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 6 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · The new number is lower than the old one. When may you switch the report?</p>
+      <button class="qopt" type="button">A · When the two numbers match exactly</button>
+      <button class="qopt" type="button">B · When the project deadline arrives</button>
+      <button class="qopt" type="button">C · When every part of the difference has a named reason</button>
+      <button class="qopt" type="button">D · When nobody complains</button>
+      <p class="qwhy">They will rarely match, because the old rule was different. What counts is that nothing is left without an explanation, for the total and for at least one split.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why does the plan "rebuild first" do so badly here?</p>
+      <button class="qopt" type="button">A · For eight weeks nobody gets anything</button>
+      <button class="qopt" type="button">B · It needs fewer hours than the others</button>
+      <button class="qopt" type="button">C · It uses the wrong SQL</button>
+      <button class="qopt" type="button">D · It moves the quiet reports first</button>
+      <p class="qwhy">The first report moves in week 8 and the last in week 12. All 145 readers wait. That gives 1,289 reader-weeks, against 538 for the most-read number first.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · What should need the owner's yes?</p>
+      <button class="qopt" type="button">A · A new chart</button>
+      <button class="qopt" type="button">B · A split by channel</button>
+      <button class="qopt" type="button">C · A question nobody asked before</button>
+      <button class="qopt" type="button">D · A new filter inside the definition of revenue</button>
+      <p class="qwhy">A filter in the definition changes the meaning for everybody. Charts, splits and questions change nothing for anybody else, so they stay free.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">All rollout numbers and the best of 5,040 orders</span><span class="note">Computed from assumed hours and readers. A separate Python version gives the same values</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The October bridge from £4,382.25 to £3,291.56</span><span class="note">Computed in your browser and in Python</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Minerva: small team, first users, timeline</span><span class="note"><a href="https://roundup.getdbt.com/p/ep-1-robert-chang-on-scaling-metrics">Interview with Robert Chang, The Analytics Engineering Podcast&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Apache Ossie, status and versions</span><span class="note"><a href="https://github.com/apache/ossie">Apache Ossie (incubating), repository&nbsp;↗</a>, read in December 2026</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Airbnb's own articles about Minerva</span><span class="note">Not read. They could not be opened, so nothing here is quoted from them</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Hours, readers and the four plans</span><span class="note">Assumed. The order of the plans can change with your numbers</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 6 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>First number</b><span>The one that opens the most readers for the least work.</span></div>
+      <div class="cheat-item"><b>No rebuild first</b><span>Seven weeks without a result costs you support.</span></div>
+      <div class="cheat-item"><b>Parity</b><span>Not equal, but explained. Total and one split.</span></div>
+      <div class="cheat-item"><b>The note</b><span>What changes, from which day, who owns it.</span></div>
+      <div class="cheat-item"><b>Gate</b><span>For meaning only. Splits and charts stay free.</span></div>
+      <div class="cheat-item"><b>Lock-in</b><span>Keep definitions as text, with the meaning in words.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Where next</span>
+    <p>You started with three revenues and nobody to blame. You end with one definition, a layer that serves it, and a plan. Good next steps on the shelf: <a href="https://phoebefu6.github.io/learn-metric-decomposition-with-phoebe/">Metric Decomposition&nbsp;↗</a> to split a number into its drivers, and <a href="https://phoebefu6.github.io/learn-text-to-sql-with-phoebe/">Text-to-SQL&nbsp;↗</a> to go further with assistants.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 6 of 6 · learn-semantic-layer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="05-giving-ai-the-same-definitions.html">← Prev: Giving AI the same definitions</a> &nbsp;·&nbsp; <a href="../index.html">Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/sml-rows.js?v=2"></script>
+<script src="../assets/sml-live.js?v=2"></script>
+<script src="../assets/sml-widgets.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

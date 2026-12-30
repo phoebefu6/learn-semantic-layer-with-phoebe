@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. See one metric written for dbt, Cube and LookML. Then ask sixty questions of one definition on a bench that runs in your browser, and measure three traps: adding a ratio, a join that repeats rows, and adding up a stock.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="dbt, Cube and LookML compared - learn semantic layer with phoebe">
+<meta property="og:description" content="Session 4 of 6. One definition, sixty questions. Used well, 51 right and 0 wrong. Used badly, 41 wrong, and no error message.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/courses/04-dbt-cube-and-lookml-compared.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dbt, Cube and LookML compared - learn semantic layer with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. The metric bench: three traps with their real size.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · dbt, Cube and LookML compared - learn semantic layer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-semantic-layer-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Semantic Layer with Phoebe · Session 4 of 6</div>
+    <h1>dbt, Cube and LookML <span class="accent">compared</span></h1>
+    <p class="sub">One metric, one definition, sixty questions. Tonight you see the same decisions written for three products. Then you use a bench to get honest answers, and three buttons to get wrong ones that look just as good.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Applied</span>
+      <span class="chip audience">Analytics and data engineers</span>
+      <span class="chip audience">Basic SQL, a little Python</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Three dialects, three traps</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: work the bench</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">You have a definition file for Kettle &amp; Co with ten metrics. The company and its 489 orders are constructed. The SQL is real and runs in your browser. The code for dbt, Cube and LookML follows their documentation, but it was not run inside those products.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can read a metric in three products. You can show the size of three common traps. You know which question to ask in a vendor demo.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers one definition written for three products</span>
+      <h2>The same decisions, three dialects</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">In session 3 you built a layer. You will probably not run your own at work. You will use a product. The good news: once the decisions are made, moving them into a product is mostly translation.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 478" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The definition of average order value, written for dbt, Cube and LookML. Table: semantic_model, cube, view. Key: entity type primary, primary_key true, primary_key yes. Join: entity type foreign, relationship many_to_one in Cube and in LookML. Sum: agg sum, type sum, type sum. Ratio: type ratio, type number, type number. Last week only: non_additive_dimension in dbt, not on the measures page of Cube, not on the measure types page of Looker.">
+        <defs>
+          <filter id="s4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4aH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s4aN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s4aR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+          .s4aM { font: 400 11.5px ui-monospace, Menlo, monospace; fill: #142324; }
+          .s4aK { font: 400 11px Inter, sans-serif; fill: #142324; }
+        </style>
+        <g filter="url(#s4aSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="60" width="190" height="348" rx="6" transform="rotate(-0.4 119 234)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.2"/>
+          <rect x="240" y="60" width="190" height="348" rx="6" transform="rotate(0.2 335 234)" fill="#FFFFFF" stroke="#285153" stroke-width="2"/>
+          <rect x="454" y="60" width="190" height="348" rx="6" transform="rotate(0.2 549 234)" fill="#FFFFFF" stroke="#285153" stroke-width="2"/>
+          <rect x="668" y="60" width="190" height="348" rx="6" transform="rotate(0.2 763 234)" fill="#FFFFFF" stroke="#285153" stroke-width="2"/>
+          <rect x="250" y="74" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="464" y="74" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="678" y="74" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M216 93 L238 93" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s4aAr)"/>
+          <rect x="250" y="130" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="464" y="130" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="678" y="130" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M216 149 L238 149" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s4aAr)"/>
+          <rect x="250" y="186" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="464" y="186" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="678" y="186" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M216 205 L238 205" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s4aAr)"/>
+          <rect x="250" y="242" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="464" y="242" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="678" y="242" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M216 261 L238 261" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s4aAr)"/>
+          <rect x="250" y="298" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="464" y="298" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="678" y="298" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M216 317 L238 317" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s4aAr)"/>
+          <rect x="250" y="354" width="170" height="38" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <rect x="464" y="354" width="170" height="38" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+          <rect x="678" y="354" width="170" height="38" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+        </g>
+        <text class="s4aH" x="119" y="46" text-anchor="middle">WHAT YOU DECIDED</text>
+        <text class="s4aH" x="335" y="46" text-anchor="middle">dbt</text>
+        <text class="s4aH" x="549" y="46" text-anchor="middle">Cube</text>
+        <text class="s4aH" x="763" y="46" text-anchor="middle">LookML</text>
+        <text class="s4aH" x="40" y="90">Which table</text>
+        <text class="s4aK" x="40" y="107">orders</text>
+        <text class="s4aM" x="335" y="98" text-anchor="middle">semantic_model</text>
+        <text class="s4aM" x="549" y="98" text-anchor="middle">cube</text>
+        <text class="s4aM" x="763" y="98" text-anchor="middle">view</text>
+        <text class="s4aH" x="40" y="146">What one row is</text>
+        <text class="s4aK" x="40" y="163">order_id</text>
+        <text class="s4aM" x="335" y="154" text-anchor="middle">type: primary</text>
+        <text class="s4aM" x="549" y="154" text-anchor="middle">primary_key: true</text>
+        <text class="s4aM" x="763" y="154" text-anchor="middle">primary_key: yes</text>
+        <text class="s4aH" x="40" y="202">How it joins</text>
+        <text class="s4aK" x="40" y="219">customers, many to one</text>
+        <text class="s4aM" x="335" y="210" text-anchor="middle">type: foreign</text>
+        <text class="s4aM" x="549" y="210" text-anchor="middle">many_to_one</text>
+        <text class="s4aM" x="763" y="210" text-anchor="middle">many_to_one</text>
+        <text class="s4aH" x="40" y="258">What to add up</text>
+        <text class="s4aK" x="40" y="275">goods_value</text>
+        <text class="s4aM" x="335" y="266" text-anchor="middle">agg: sum</text>
+        <text class="s4aM" x="549" y="266" text-anchor="middle">type: sum</text>
+        <text class="s4aM" x="763" y="266" text-anchor="middle">type: sum</text>
+        <text class="s4aH" x="40" y="314">How to divide</text>
+        <text class="s4aK" x="40" y="331">revenue / order_count</text>
+        <text class="s4aM" x="335" y="322" text-anchor="middle">type: ratio</text>
+        <text class="s4aM" x="549" y="322" text-anchor="middle">type: number</text>
+        <text class="s4aM" x="763" y="322" text-anchor="middle">type: number</text>
+        <text class="s4aH" x="40" y="370">What not to add</text>
+        <text class="s4aK" x="40" y="387">weeks of subscribers</text>
+        <text class="s4aM" x="335" y="378" text-anchor="middle">non_additive_dimension</text>
+        <text class="s4aR" x="549" y="378" text-anchor="middle">no word on the page</text>
+        <text class="s4aR" x="763" y="378" text-anchor="middle">no word on the page</text>
+        <text class="s4aN" x="440" y="436" text-anchor="middle">"The page" is the measures page of Cube and the measure types page of Looker, read on 30 December 2026.</text>
+        <text class="s4aN" x="440" y="456" text-anchor="middle">There are ways around the gap, such as a table that keeps only the last week. You have to build them.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - five of the six facts have a word in every product, the sixth does not</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Read one row across<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Take "what one row is". You decided that <code>order_id</code> names one order. dbt calls it a primary <em>entity</em>. Cube and LookML call it a <em>primary key</em>. All three need it for the same reason: without it, nobody can tell a repeated row from a new one.</p>
+        <p>The names differ most for the thing itself. dbt has <em>metrics</em>. Cube, LookML and Databricks have <em>measures</em>. Snowflake has <em>metrics</em> inside a semantic view.</p>
+      </div>
+    </details>
+
+    <div id="sml-three"></div>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The row with the gap<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Subscribers are a stock. You may add up regions, but never weeks. In session 2 you wrote this down as <code>last_over</code>.</p>
+        <p>dbt has a setting for it, <code>non_additive_dimension</code>. Snowflake has <code>NON ADDITIVE BY</code>. Databricks has a window with <code>semiadditive: last</code>. The measures page of Cube and the measure types page of Looker, both read on 30 December 2026, describe no such setting. There you prepare a table that already holds the last week of each period.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Two more on the market, and what it costs<span class="mini">3 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <div class="tablescroll"><table class="clean">
+          <tr><th>Product</th><th>Where the definition lives</th><th>What to know about cost</th></tr>
+          <tr><td>dbt Semantic Layer</td><td>YAML files in the dbt project, compiled by MetricFlow</td><td>MetricFlow is open source (Apache 2.0). The interfaces that let other tools ask need a paid dbt plan</td></tr>
+          <tr><td>Cube</td><td>YAML or JavaScript files</td><td>The core is open source (Apache 2.0, client libraries MIT). There is a paid cloud product</td></tr>
+          <tr><td>Looker</td><td>LookML files</td><td>Part of a commercial product</td></tr>
+          <tr><td>Snowflake semantic views</td><td>An object in the database, made with SQL</td><td>Uses the warehouse you already pay for</td></tr>
+          <tr><td>Databricks metric views</td><td>An object in the catalog, written in YAML</td><td>Uses the compute you already pay for</td></tr>
+        </table></div>
+        <p>For the interface of single tools, see <a href="https://phoebefu6.github.io/learn-business-intelligence-with-phoebe/">Business Intelligence&nbsp;↗</a>. For the cost of running a layer, see <a href="https://phoebefu6.github.io/learn-ai-infra-with-phoebe/courses/b6-semantic-bi.html">AI Infra, session b6&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="bench">
+    <div class="section-kicker">
+      <span class="klabel">The bench</span>
+      <h2>One definition, sixty questions, three traps</h2>
+      <span class="tag demo">★ used in the build-along</span>
+    </div>
+    <p class="lede">Choose a metric and a split. The page reads the definition, writes the SQL and runs it. Then switch on a trap. The bench always knows the right number, so it can tell you when the answer is worse.</p>
+
+    <div id="sml-bench"></div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers ratios, repeated rows and stocks</span>
+      <h2>Three ways to be wrong without an error</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The definition is right and the SQL runs. The number can still be wrong. Here are the three traps that people fall into most easily, each with its real size on these rows.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three traps, drawn to scale. Trap 1: average order value, four regions added up give 148.09 pounds, the right number is 31.72. Trap 2: revenue after joining the order lines is 24,581.30 pounds, the right number is 13,606.64. Trap 3: thirteen weeks of subscribers added up give 3,428, the right number is 296.">
+        <defs>
+          <filter id="s4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4bH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s4bS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s4bB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s4bN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s4bR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s4bSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="20" width="264" height="298" rx="6" transform="rotate(-0.4 156 169)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="58" y="112" width="78" height="150" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <rect x="176" y="229.871" width="78" height="32.1291" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <path d="M44 262 L268 262" fill="none" stroke="#142324" stroke-width="1.8"/>
+          <rect x="308" y="20" width="264" height="298" rx="6" transform="rotate(0.3 440 169)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="342" y="112" width="78" height="150" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <rect x="460" y="178.97" width="78" height="83.0304" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <path d="M328 262 L552 262" fill="none" stroke="#142324" stroke-width="1.8"/>
+          <rect x="592" y="20" width="264" height="298" rx="6" transform="rotate(-0.3 724 169)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="626" y="112" width="78" height="150" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="2"/>
+          <rect x="744" y="249.048" width="78" height="12.9522" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <path d="M612 262 L836 262" fill="none" stroke="#142324" stroke-width="1.8"/>
+        </g>
+        <text class="s4bH" x="38" y="44">Trap 1 · add up a ratio</text>
+        <text class="s4bS" x="38" y="62">average order value, four regions</text>
+        <text class="s4bR" x="97" y="104" text-anchor="middle">£148.09</text>
+        <text class="s4bH" x="215" y="221.871" text-anchor="middle">£31.72</text>
+        <text class="s4bS" x="97" y="280" text-anchor="middle">wrong</text>
+        <text class="s4bS" x="215" y="280" text-anchor="middle">right</text>
+        <text class="s4bB" x="156" y="304" text-anchor="middle">4.67 times too high</text>
+        <text class="s4bH" x="322" y="44">Trap 2 · repeat the rows</text>
+        <text class="s4bS" x="322" y="62">revenue, joined to the order lines</text>
+        <text class="s4bR" x="381" y="104" text-anchor="middle">£24,581.30</text>
+        <text class="s4bH" x="499" y="170.97" text-anchor="middle">£13,606.64</text>
+        <text class="s4bS" x="381" y="280" text-anchor="middle">wrong</text>
+        <text class="s4bS" x="499" y="280" text-anchor="middle">right</text>
+        <text class="s4bB" x="440" y="304" text-anchor="middle">1.81 times too high</text>
+        <text class="s4bH" x="606" y="44">Trap 3 · add up a stock</text>
+        <text class="s4bS" x="606" y="62">subscribers, thirteen weeks</text>
+        <text class="s4bR" x="665" y="104" text-anchor="middle">3,428</text>
+        <text class="s4bH" x="783" y="241.048" text-anchor="middle">296</text>
+        <text class="s4bS" x="665" y="280" text-anchor="middle">wrong</text>
+        <text class="s4bS" x="783" y="280" text-anchor="middle">right</text>
+        <text class="s4bB" x="724" y="304" text-anchor="middle">11.58 times too high</text>
+        <text class="s4bN" x="440" y="346" text-anchor="middle">Bars are to scale inside each box. Ten metrics, 489 constructed orders, computed on this page.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - all three wrong numbers come from queries that ran without an error</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Trap 1: adding up a ratio<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Average order value is £23.82 in London, £28.24 in the rest of the UK, £34.56 in Tokyo and £61.47 in the rest of Japan. The sum, £148.09, means nothing at all.</p>
+        <p>The average of the four, £37.02, looks sensible and is also wrong. London has 152 orders and the rest of Japan has 48, so they must not count the same. Divide total revenue by total orders: £31.72.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Trap 2: a join that repeats rows<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Revenue sits on the order. Category sits on the product. To get from one to the other you pass the order lines, and an order with three lines appears three times. The name for this is a <strong>fan-out</strong>.</p>
+        <p>Here it adds £10,974.66 that nobody paid. It also gets worse when business is good, because larger baskets have more lines.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Trap 3: adding up a stock<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>On Sunday 27 December, Kettle &amp; Co has 296 subscribers. The table has a count for each of thirteen Sundays. Add them all and you get 3,428 subscriber-weeks, which is a real quantity, but not a number of subscribers.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why a test on the total does not find all of this<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Ask for revenue by category with <em>Just join</em> and let the bench ask again for the total. The total is right, £13,606.64. The rows are not: Tins shows £9,274.34, but only £7,870.01 of revenue comes from orders with a tin.</p>
+        <p>So a check that compares only the total with the finance number passes. Check at least one split as well. Session 6 builds such a check.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers refuse, count once or trust</span>
+      <h2>What the products do when rows repeat</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">This is the question to ask in a product demo. Every vendor shows revenue by month. Ask for revenue by category, and watch what happens.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One order of 40 pounds has three lines: a tin, a caddy and a teapot. A question asks for revenue by category. Rule one, refuse: no number, and a hint. Rule two, count once per category: 40 in each of three rows and a total of 40. Rule three, just join: three rows of 40 and a total of 120.">
+        <defs>
+          <filter id="s4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4cH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s4cL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s4cS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s4cV { font: 800 17px Inter, sans-serif; fill: #1E3D3E; }
+          .s4cN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+        </style>
+        <g filter="url(#s4cSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="150" width="170" height="118" rx="6" transform="rotate(-1 109 209)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.2"/>
+          <path d="M200 208 C240 208 240 78 286 78" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s4cAr)"/>
+          <rect x="294" y="24" width="560" height="112" rx="6" transform="rotate(0.2 574 80)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M330 62 L330 92 M330 76 L520 76" fill="none" stroke="#142324" stroke-width="2.4" stroke-dasharray="8 5"/>
+          <path d="M200 208 C240 208 240 212 286 212" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s4cAr)"/>
+          <rect x="294" y="158" width="560" height="112" rx="6" transform="rotate(-0.2 574 214)" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <rect x="312" y="196" width="66" height="28" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.5"/>
+          <rect x="390" y="196" width="66" height="28" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.5"/>
+          <rect x="468" y="196" width="66" height="28" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.5"/>
+          <path d="M200 208 C240 208 240 346 286 346" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s4cAr)"/>
+          <rect x="294" y="292" width="560" height="112" rx="6" transform="rotate(0.2 574 348)" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.2"/>
+          <rect x="312" y="330" width="66" height="28" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+          <rect x="390" y="330" width="66" height="28" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+          <rect x="468" y="330" width="66" height="28" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+        </g>
+        <text class="s4cH" x="40" y="174">one order, £40</text>
+        <text class="s4cL" x="40" y="196">1 tin</text>
+        <text class="s4cL" x="40" y="216">1 caddy</text>
+        <text class="s4cL" x="40" y="236">1 teapot</text>
+        <text class="s4cS" x="109" y="292" text-anchor="middle">"revenue by category"</text>
+        <text class="s4cH" x="312" y="50">Refuse</text>
+        <text class="s4cS" x="312" y="108">Revenue lives on the order. Ask for product_revenue,</text>
+        <text class="s4cS" x="312" y="124">which lives on the lines. MetricFlow and Snowflake.</text>
+        <text class="s4cS" x="540" y="81">the gate stays shut</text>
+        <text class="s4cV" x="760" y="82" text-anchor="middle">no number</text>
+        <text class="s4cH" x="312" y="184">Count each order once per row</text>
+        <text class="s4cS" x="312" y="242">Right in total. The three rows say £40 each, so they</text>
+        <text class="s4cS" x="312" y="258">overlap and add up to £120. Cube and Looker.</text>
+        <text class="s4cL" x="345" y="215" text-anchor="middle">£40</text>
+        <text class="s4cL" x="423" y="215" text-anchor="middle">£40</text>
+        <text class="s4cL" x="501" y="215" text-anchor="middle">£40</text>
+        <text class="s4cV" x="760" y="216" text-anchor="middle">total £40</text>
+        <text class="s4cH" x="312" y="318">Just join</text>
+        <text class="s4cS" x="312" y="376">The database does what it is told. Databricks, when a</text>
+        <text class="s4cS" x="312" y="392">join is not declared as one_to_many.</text>
+        <text class="s4cL" x="345" y="349" text-anchor="middle">£40</text>
+        <text class="s4cL" x="423" y="349" text-anchor="middle">£40</text>
+        <text class="s4cL" x="501" y="349" text-anchor="middle">£40</text>
+        <text class="s4cV" x="760" y="350" text-anchor="middle">total £120</text>
+        <text class="s4cN" x="440" y="436" text-anchor="middle">The refusal costs a second question. Counting once costs an explanation. The third one costs trust.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one order, three categories, three ways to deal with it</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Refuse, or count once?<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Refuse.</strong> MetricFlow, the engine behind dbt, does not offer a join that would repeat rows. Snowflake asks that the dimension has "an equal or lower level of granularity" than the metric. You get an error or an empty menu, and no number.</p>
+        <p><strong>Count once.</strong> Cube and Looker let you ask. They use the primary key to count each order once per row. The total is right. But an order with a tin and a teapot is in both rows, so the rows add up to more than the total. On these orders that is £22,391.54 against £13,606.64.</p>
+        <p><strong>Which is better?</strong> People disagree, and both sides have a point. A refusal is safe but stops an analyst who knows what she is doing. Counting once keeps her working, but somebody will add up the rows in a spreadsheet. The bench shows the trade: 9 refusals against 2 refusals and 7 overlaps.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The promise behind the join<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>All of them depend on what you declare. Looker needs the right <code>relationship</code> and a real primary key. Cube does not compile a cube with a measure and no key when it takes part in a join. Databricks treats a join as many to one unless you write <code>cardinality: one_to_many</code>, and its documentation says plainly that a fan-out then returns incorrect results.</p>
+        <p>A declaration can be false. So test that the key has no repeats, in every load. Your own checker in session 3 did that.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>The Looker documentation has a small worked example of the same trap. After a join, a total of $223.44 appears where $124.84 is right. Looker then explains how it avoids this with a method it calls symmetric aggregates. The method adds each key once, and it depends on the key and the relationship being right.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Fall into three traps, then climb out</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First you use the bench. For each step, say your guess out loud before you press. Then you write the "count once" rule yourself.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sixty questions under seven settings. Refuse, obey last_over, ask again: 51 right, 0 wrong, 9 refused, 0 overlapping; Count once instead of refusing: 51 right, 0 wrong, 2 refused, 7 overlapping; Just join: 51 right, 6 wrong, 2 refused, 1 overlapping; Ignore last_over: 47 right, 4 wrong, 9 refused, 0 overlapping; Add up the rows for the total: 40 right, 11 wrong, 9 refused, 0 overlapping; Average the rows for the total: 10 right, 41 wrong, 9 refused, 0 overlapping; Join, ignore last_over, add up: 37 right, 21 wrong, 2 refused, 0 overlapping.">
+        <defs>
+          <filter id="s4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s4dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s4dH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s4dL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s4dS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s4dB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s4dN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s4dR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+          .s4dA { font: 700 11px Inter, sans-serif; fill: #285153; }
+        </style>
+        <g filter="url(#s4dSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="262" y="38" width="499.8" height="28" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="761.8" y="38" width="88.2" height="28" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="78" width="499.8" height="28" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="761.8" y="78" width="68.6" height="28" rx="2" fill="url(#s4dHc)" stroke="#285153" stroke-width="1.6"/>
+          <rect x="789.1" y="83" width="14" height="18" rx="2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="830.4" y="78" width="19.6" height="28" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="118" width="499.8" height="28" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="761.8" y="118" width="58.8" height="28" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.6"/>
+          <rect x="820.6" y="118" width="9.8" height="28" rx="2" fill="url(#s4dHc)" stroke="#285153" stroke-width="1.6"/>
+          <rect x="830.4" y="118" width="19.6" height="28" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="158" width="460.6" height="28" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="722.6" y="158" width="39.2" height="28" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.6"/>
+          <rect x="761.8" y="158" width="88.2" height="28" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="198" width="392" height="28" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="654" y="198" width="107.8" height="28" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.6"/>
+          <rect x="761.8" y="198" width="88.2" height="28" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="238" width="98" height="28" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="360" y="238" width="401.8" height="28" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.6"/>
+          <rect x="761.8" y="238" width="88.2" height="28" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="278" width="362.6" height="28" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="624.6" y="278" width="205.8" height="28" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.6"/>
+          <rect x="830.4" y="278" width="19.6" height="28" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="326" width="18" height="14" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.5"/>
+          <rect x="410" y="326" width="18" height="14" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.5"/>
+          <rect x="558" y="326" width="18" height="14" rx="2" fill="url(#s4dHc)" stroke="#285153" stroke-width="1.5"/>
+          <rect x="706" y="326" width="18" height="14" rx="2" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.5"/>
+        </g>
+        <text class="s4dL" x="24" y="57">Refuse, obey last_over, ask again</text>
+        <text class="s4dH" x="511.9" y="57" text-anchor="middle">51</text>
+        <text class="s4dB" x="805.9" y="57" text-anchor="middle">9</text>
+        <text class="s4dL" x="24" y="97">Count once instead of refusing</text>
+        <text class="s4dH" x="511.9" y="97" text-anchor="middle">51</text>
+        <text class="s4dL" x="796.1" y="97" text-anchor="middle">7</text>
+        <text class="s4dB" x="840.2" y="97" text-anchor="middle">2</text>
+        <text class="s4dL" x="24" y="137">Just join</text>
+        <text class="s4dH" x="511.9" y="137" text-anchor="middle">51</text>
+        <text class="s4dR" x="791.2" y="137" text-anchor="middle">6</text>
+        <text class="s4dL" x="825.5" y="137" text-anchor="middle">1</text>
+        <text class="s4dB" x="840.2" y="137" text-anchor="middle">2</text>
+        <text class="s4dL" x="24" y="177">Ignore last_over</text>
+        <text class="s4dH" x="492.3" y="177" text-anchor="middle">47</text>
+        <text class="s4dR" x="742.2" y="177" text-anchor="middle">4</text>
+        <text class="s4dB" x="805.9" y="177" text-anchor="middle">9</text>
+        <text class="s4dL" x="24" y="217">Add up the rows for the total</text>
+        <text class="s4dH" x="458" y="217" text-anchor="middle">40</text>
+        <text class="s4dR" x="707.9" y="217" text-anchor="middle">11</text>
+        <text class="s4dB" x="805.9" y="217" text-anchor="middle">9</text>
+        <text class="s4dL" x="24" y="257">Average the rows for the total</text>
+        <text class="s4dH" x="311" y="257" text-anchor="middle">10</text>
+        <text class="s4dR" x="560.9" y="257" text-anchor="middle">41</text>
+        <text class="s4dB" x="805.9" y="257" text-anchor="middle">9</text>
+        <text class="s4dL" x="24" y="297">Join, ignore last_over, add up</text>
+        <text class="s4dH" x="443.3" y="297" text-anchor="middle">37</text>
+        <text class="s4dR" x="727.5" y="297" text-anchor="middle">21</text>
+        <text class="s4dB" x="840.2" y="297" text-anchor="middle">2</text>
+        <text class="s4dS" x="288" y="338">right</text>
+        <text class="s4dS" x="436" y="338">wrong, no error</text>
+        <text class="s4dS" x="584" y="338">rows overlap</text>
+        <text class="s4dS" x="732" y="338">refused</text>
+        <text class="s4dA" x="24" y="24">SETTING ON THE BENCH</text>
+        <text class="s4dA" x="262" y="24">SIXTY QUESTIONS: TEN METRICS, IN TOTAL AND SPLIT FIVE WAYS</text>
+        <text class="s4dN" x="440" y="362" text-anchor="middle">Each bar has 60 questions. A wrong answer looks exactly like a right one.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the definition never changed, only the way it was used</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Start clean.</strong> Press <em>A question done right</em>. Four regions, total £31.72. Open the SQL and find the division. It sits after the two sums, not before.</p>
+      </div>
+      <div class="step">
+        <p><strong>Trap 1.</strong> Guess the total, then press it. £148.09. Now choose <em>Average the rows</em>: £37.02. Which of the two wrong numbers would you notice in a meeting?</p>
+      </div>
+      <div class="step">
+        <p><strong>Trap 2.</strong> Press it. The total is right and the rows are wrong. Set the total row to <em>Add up the rows</em>: £24,581.30. Then set the join rule to <em>Refuse the question</em>, and take the hint: change the metric to <code>product_revenue</code>. Now the rows and the total agree at £13,606.64.</p>
+      </div>
+      <div class="step">
+        <p><strong>Trap 3.</strong> Press it: 3,428. Tick <em>Obey last_over</em>: 296. Then split by month instead of region. You get 247, 273 and 296, and the total stays 296.</p>
+      </div>
+      <div class="step">
+        <p><strong>Ask all sixty.</strong> Press the button at the bottom of the bench under each setting in the picture above. Find the one that is wrong most often.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write "count once" yourself.</strong> Many people try <code>SUM(DISTINCT ...)</code>. Run this and see why it fails: two different orders can cost the same.</p>
+        <div class="prompt-box good"><span class="label">★ Step 6 · four ways to add up three orders (constructed)</span>import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE orders (order_id, goods)")
+db.executemany("INSERT INTO orders VALUES (?,?)", [("A1", 40), ("A2", 40), ("A3", 25)])
+db.execute("CREATE TABLE order_lines (order_id, category)")
+db.executemany("INSERT INTO order_lines VALUES (?,?)", [
+    ("A1", "Tins"), ("A1", "Caddies"), ("A1", "Teaware"), ("A2", "Tins"), ("A3", "Tins"), ("A3", "Tins")])
+
+tries = {
+  "right": "SELECT SUM(goods) FROM orders",
+  "just join": "SELECT SUM(goods) FROM orders JOIN order_lines USING (order_id)",
+  "sum distinct": "SELECT SUM(DISTINCT goods) FROM orders JOIN order_lines USING (order_id)",
+  "once per key": """SELECT SUM(goods) FROM (SELECT DISTINCT order_id, goods
+                     FROM orders JOIN order_lines USING (order_id))""",
+}
+for name, sql in tries.items():
+    print(f"{name:13} {db.execute(sql).fetchone()[0]}")
+
+print("once per key, by category")
+for row in db.execute("""SELECT category, SUM(goods) FROM (SELECT DISTINCT category, order_id, goods
+                         FROM orders JOIN order_lines USING (order_id)) GROUP BY category"""):
+    print("  ", *row)</div>
+        <div class="prompt-box"><span class="label">What it prints</span>right         105
+just join     210
+sum distinct  65
+once per key  105
+once per key, by category
+   Caddies 40
+   Teaware 40
+   Tins 105</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">40 min</span>
+    </div>
+    <ol>
+      <li><strong>Take one metric of yours</strong> and write it in the dialect you use, or plan to use. Choose the closest example in the translator and change the names.</li>
+      <li><strong>Look for trap 1.</strong> Find a dashboard with a percentage and a total row. Calculate the total from its two parts. Does it match?</li>
+      <li><strong>Look for trap 3.</strong> List your stocks: subscribers, inventory, open tickets, account balances. Check what each report does across weeks.</li>
+      <li><strong>Write three demo questions</strong> for a vendor. One must need a join that repeats rows, one must be a stock, and one must be a ratio with a total.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · The average order value of four regions is added up in the total row. What should the layer do?</p>
+      <button class="qopt" type="button">A · Average the four values</button>
+      <button class="qopt" type="button">B · Add revenue and orders first, then divide</button>
+      <button class="qopt" type="button">C · Leave out the smallest region</button>
+      <button class="qopt" type="button">D · Round the four values</button>
+      <p class="qwhy">A ratio is calculated from its parts at the level you ask for. The average of averages, £37.02, is wrong too, because the regions have different numbers of orders.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · You ask for revenue by category and the product counts each order once per row. What is true?</p>
+      <button class="qopt" type="button">A · The rows add up to the total</button>
+      <button class="qopt" type="button">B · The total is wrong</button>
+      <button class="qopt" type="button">C · The product refuses</button>
+      <button class="qopt" type="button">D · The total is right, but the rows overlap</button>
+      <p class="qwhy">An order with a tin and a teapot is in both rows. The total is right, £13,606.64, and the rows add up to £22,391.54.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · Which declaration do Cube and Looker need to count each order once?</p>
+      <button class="qopt" type="button">A · A primary key and the right relationship</button>
+      <button class="qopt" type="button">B · A description of the metric</button>
+      <button class="qopt" type="button">C · A chart type</button>
+      <button class="qopt" type="button">D · A faster warehouse</button>
+      <p class="qwhy">The key says what one row is. The relationship says which side can repeat. If one of them is false, the result is wrong and there is no error.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Every number on the bench and all sixty-question counts</span><span class="note">Computed in your browser. A separate Python version gives the same values, and SQLite and DuckDB give the same answers to the SQL</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">dbt: allowed joins, ratios, non-additive dimensions</span><span class="note"><a href="https://docs.getdbt.com/docs/build/join-logic">dbt docs, join logic&nbsp;↗</a>, <a href="https://docs.getdbt.com/docs/build/ratio">dbt docs, ratio metrics&nbsp;↗</a>, <a href="https://docs.getdbt.com/docs/build/semantic-models">dbt docs, semantic models&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Cube: keys, relationships, repeated rows</span><span class="note"><a href="https://docs.cube.dev/reference/data-modeling/joins">Cube docs, joins&nbsp;↗</a>, <a href="https://docs.cube.dev/reference/data-modeling/measures">Cube docs, measures&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Looker: symmetric aggregates, relationships, measure types</span><span class="note"><a href="https://docs.cloud.google.com/looker/docs/best-practices/understanding-symmetric-aggregates">Looker docs, symmetric aggregates&nbsp;↗</a>, <a href="https://docs.cloud.google.com/looker/docs/best-practices/how-to-use-the-relationship-parameter-correctly">Looker docs, the relationship parameter&nbsp;↗</a>, <a href="https://docs.cloud.google.com/looker/docs/reference/param-measure-types">Looker docs, measure types&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Snowflake: granularity rule, NON ADDITIVE BY</span><span class="note"><a href="https://docs.snowflake.com/en/user-guide/views-semantic/querying">Snowflake docs, querying semantic views&nbsp;↗</a>, <a href="https://docs.snowflake.com/en/user-guide/views-semantic/sql">Snowflake docs, semantic views in SQL&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Databricks: cardinality, semiadditive windows</span><span class="note"><a href="https://docs.databricks.com/aws/en/metric-views/data-modeling/joins">Databricks docs, joins in metric views&nbsp;↗</a>, <a href="https://docs.databricks.com/aws/en/metric-views/yaml-ref">Databricks docs, metric view YAML&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The code for the three products</span><span class="note">Written from the documentation and not run in the products. Check it before you use it</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Kettle &amp; Co and the size of each trap</span><span class="note">Constructed. The traps are common. Their size depends on your rows</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Translation</b><span>Table, key, join, sum, ratio: every product has a word for them.</span></div>
+      <div class="cheat-item"><b>Ratio</b><span>Add the parts first, then divide. Never add or average the rows.</span></div>
+      <div class="cheat-item"><b>Fan-out</b><span>A join that repeats rows. Refuse, or count each key once.</span></div>
+      <div class="cheat-item"><b>Stock</b><span>Add across regions, not across weeks. Take the last one.</span></div>
+      <div class="cheat-item"><b>Right total, wrong rows</b><span>A check on the total alone does not find it.</span></div>
+      <div class="cheat-item"><b>Demo question</b><span>"Show me revenue by category." Then watch.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>People can learn these traps. An AI assistant that writes its own SQL meets them many times a day and sounds equally sure each time. Session 5 gives the assistant the same definitions, and measures what that changes.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-semantic-layer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="03-build-one.html">← Prev: Build one: measures, dimensions, joins</a> &nbsp;·&nbsp; <a href="05-giving-ai-the-same-definitions.html">Next: Giving AI the same definitions →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/sml-rows.js?v=2"></script>
+<script src="../assets/sml-live.js?v=2"></script>
+<script src="../assets/sml-widgets.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

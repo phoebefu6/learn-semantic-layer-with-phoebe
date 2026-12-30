@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Four open choices give 24 readings and 20 different October revenues. Close them one by one, learn which metrics may be added up, and write a definition that people and a compiler can both read.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="What a metric definition holds - learn semantic layer with phoebe">
+<meta property="og:description" content="Session 2 of 6. Twenty possible revenues from one table. Write four lines, and one is left.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/courses/02-what-a-metric-definition-holds.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What a metric definition holds - learn semantic layer with phoebe">
+<meta name="twitter:description" content="Session 2 of 6. From twenty numbers down to one.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 2 · What a metric definition holds - learn semantic layer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-semantic-layer-with-phoebe</a> / Session 2 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Semantic Layer with Phoebe · Session 2 of 6</div>
+    <h1>What a metric <span class="accent">definition</span> holds</h1>
+    <p class="sub">"Revenue" is one word. On one small table it can mean twenty different numbers. Tonight you write lines until only one is left. Then you learn which numbers you may add up, and which ones only look as if you could.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundations</span>
+      <span class="chip audience">Analysts, engineers and metric owners</span>
+      <span class="chip audience">Basic SQL helps</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Twenty numbers, four kinds</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: close the choices, test the sums</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">In session 1 three tools disagreed about October at Kettle &amp; Co, a constructed tea company. Each tool had its own hidden rule. Tonight the rule comes out of the tools and onto a page.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can test whether a definition is complete. You can tell a flow, a head count, a stock and a ratio apart. You can write the six lines that a semantic layer needs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers four open choices and 24 readings</span>
+      <h2>One word, twenty numbers</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Last session you saw three numbers for October revenue. Those were three of many. Four choices were open: which amount, which orders, which date, which join. How many answers can one table give?</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five strips of possible October revenues. Nothing decided: 24 readings, 20 different numbers. Goods only: 12 readings, 10 numbers. Delivered orders: 4 and 4. Day of the order: 2 and 2. Orders table alone: 1 reading, 1 number, 3,291.56 pounds.">
+        <defs>
+          <filter id="s2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s2aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s2aH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s2aL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s2aS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s2aV { font: 800 17px Inter, sans-serif; fill: #1E3D3E; }
+          .s2aN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s2aA { font: 700 11px Inter, sans-serif; fill: #285153; }
+        </style>
+        <g filter="url(#s2aSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="290" y="44" width="460" height="48" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M308.054 54 L308.054 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M325.918 54 L325.918 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M332.338 54 L332.338 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M334.457 54 L334.457 82" fill="none" stroke="#6D3709" stroke-width="5"/>
+          <path d="M351.742 54 L351.742 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M353.553 54 L353.553 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M372.405 54 L372.405 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M393.041 54 L393.041 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M408.57 54 L408.57 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M430.438 54 L430.438 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M503.927 54 L503.927 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M523.331 54 L523.331 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M538.25 54 L538.25 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M558.886 54 L558.886 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M566.71 54 L566.71 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M588.27 54 L588.27 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M638.965 54 L638.965 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M661.757 54 L661.757 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M704.347 54 L704.347 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M728.371 54 L728.371 82" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <rect x="290" y="110" width="460" height="48" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M308.054 120 L308.054 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M332.338 120 L332.338 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M334.457 120 L334.457 148" fill="none" stroke="#6D3709" stroke-width="5"/>
+          <path d="M372.405 120 L372.405 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M408.57 120 L408.57 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M503.927 120 L503.927 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M538.25 120 L538.25 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M566.71 120 L566.71 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M638.965 120 L638.965 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M704.347 120 L704.347 148" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <rect x="290" y="176" width="460" height="48" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M308.054 186 L308.054 214" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M334.457 186 L334.457 214" fill="none" stroke="#6D3709" stroke-width="5"/>
+          <path d="M503.927 186 L503.927 214" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <path d="M538.25 186 L538.25 214" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <rect x="290" y="242" width="460" height="48" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M334.457 252 L334.457 280" fill="none" stroke="#6D3709" stroke-width="5"/>
+          <path d="M538.25 252 L538.25 280" fill="none" stroke="#285153" stroke-width="3.2"/>
+          <rect x="290" y="308" width="460" height="48" rx="6" fill="#FFFFFF" stroke="#C5D8D8" stroke-width="1.5"/>
+          <path d="M334.457 318 L334.457 346" fill="none" stroke="#6D3709" stroke-width="5"/>
+        </g>
+        <text class="s2aA" x="24" y="26">WHAT IS WRITTEN DOWN</text>
+        <text class="s2aA" x="300" y="26">THE NUMBERS THAT ARE STILL POSSIBLE</text>
+        <text class="s2aA" x="806" y="26" text-anchor="middle">HOW MANY</text>
+        <text class="s2aL" x="24" y="74">nothing written down</text>
+        <text class="s2aV" x="806" y="75" text-anchor="middle">20</text>
+        <text class="s2aH" x="24" y="140">+ goods, no delivery fee</text>
+        <text class="s2aV" x="806" y="141" text-anchor="middle">10</text>
+        <text class="s2aH" x="24" y="206">+ delivered orders only</text>
+        <text class="s2aV" x="806" y="207" text-anchor="middle">4</text>
+        <text class="s2aH" x="24" y="272">+ by the day of the order</text>
+        <text class="s2aV" x="806" y="273" text-anchor="middle">2</text>
+        <text class="s2aH" x="24" y="338">+ from the orders table alone</text>
+        <text class="s2aV" x="806" y="339" text-anchor="middle">1</text>
+        <text class="s2aS" x="308.8" y="388" text-anchor="middle">£3,000</text>
+        <text class="s2aS" x="396.8" y="388" text-anchor="middle">£4,000</text>
+        <text class="s2aS" x="484.8" y="388" text-anchor="middle">£5,000</text>
+        <text class="s2aS" x="572.8" y="388" text-anchor="middle">£6,000</text>
+        <text class="s2aS" x="660.8" y="388" text-anchor="middle">£7,000</text>
+        <text class="s2aN" x="440" y="410" text-anchor="middle">Every line is a query over the same October orders. The brown line is the one Kettle &amp; Co chose: £3,291.56.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - each written line removes numbers, until one is left</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Close the choices one by one<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Two amounts, three sets of orders, two dates and two ways to join give 24 readings. We ran them all. They give 20 different numbers, from £2,991.52 to £7,767.85.</p>
+        <p>Write down "goods, no delivery fee" and ten are left. Add "delivered orders only" and four are left. Add the date and two are left. Add the table and one is left.</p>
+        <p>So a definition is finished when only one reading is possible. That is a test you can run, not a matter of style.</p>
+      </div>
+    </details>
+
+    <div id="sml-clauses"></div>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>One answer is not yet the right answer<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Choose "goods plus delivery fee", "every order placed", "day of the order" and "orders table alone". Exactly one number is left: £4,382.25. The definition is complete, and Kettle &amp; Co does not want it.</p>
+        <p>A machine can check that a definition is complete. Only people can say that it is the one they mean.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers flows, head counts, stocks and ratios</span>
+      <h2>Can I add up the rows?</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">People add up rows all the time. They do it in a spreadsheet, on a slide, or in their heads. For some metrics that works. For others it gives nonsense with two decimals. The definition should know the difference.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four metrics and what happens when you add up their rows. Revenue by month adds up: 3,291.56 plus 4,921.85 plus 5,393.23 is 13,606.64. Active customers by month do not: 70 plus 107 plus 96 is 273, but only 157 different people bought. Subscribers at the end of each month, 247, 273 and 296: the quarter ends at 296. Average order value of four regions: 148.09 added, 31.72 right.">
+        <defs>
+          <filter id="s2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s2bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s2bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s2bH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s2bL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s2bS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s2bV { font: 800 17px Inter, sans-serif; fill: #1E3D3E; }
+          .s2bN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+        </style>
+        <g filter="url(#s2bSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="16" width="402" height="216" rx="6" transform="rotate(0.2 225 124)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="44" y="90" width="87.5708" height="46" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="131.571" y="90" width="130.944" height="46" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="262.515" y="90" width="143.485" height="46" rx="3" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <path d="M44 148 L44 158 L406 158 L406 148" fill="none" stroke="#142324" stroke-width="1.8"/>
+          <rect x="454" y="16" width="402" height="216" rx="6" transform="rotate(-0.2 655 124)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="570" cy="124" r="48" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <circle cx="650" cy="124" r="48" fill="none" stroke="#285153" stroke-width="2"/>
+          <circle cx="730" cy="124" r="48" fill="none" stroke="#285153" stroke-width="2"/>
+          <rect x="24" y="250" width="402" height="216" rx="6" transform="rotate(-0.2 225 358)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M44 412 L406 412" fill="none" stroke="#142324" stroke-width="1.8"/>
+          <rect x="74" y="341.905" width="66" height="70.0946" rx="3" fill="#F3F9F9" stroke="#3F6869" stroke-width="1.8"/>
+          <rect x="190" y="334.527" width="66" height="77.473" rx="3" fill="#F3F9F9" stroke="#3F6869" stroke-width="1.8"/>
+          <rect x="306" y="328" width="66" height="84" rx="3" fill="#ECBA8D" stroke="#6D3709" stroke-width="1.8"/>
+          <rect x="454" y="250" width="402" height="216" rx="6" transform="rotate(0.2 655 358)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <rect x="654" y="310" width="129.2" height="16" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.5"/>
+          <rect x="654" y="336" width="118.15" height="16" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.5"/>
+          <rect x="654" y="362" width="76.5" height="16" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.5"/>
+          <rect x="654" y="388" width="40.8" height="16" rx="2" fill="#C1E0E1" stroke="#285153" stroke-width="1.5"/>
+        </g>
+        <text class="s2bH" x="40" y="42">A flow: revenue</text>
+        <text class="s2bS" x="40" y="60">new money arrives in every month</text>
+        <text class="s2bL" x="87.7854" y="110" text-anchor="middle">Oct</text>
+        <text class="s2bS" x="87.7854" y="127" text-anchor="middle">£3,291.56</text>
+        <text class="s2bL" x="197.043" y="110" text-anchor="middle">Nov</text>
+        <text class="s2bS" x="197.043" y="127" text-anchor="middle">£4,921.85</text>
+        <text class="s2bL" x="334.257" y="110" text-anchor="middle">Dec</text>
+        <text class="s2bS" x="334.257" y="127" text-anchor="middle">£5,393.23</text>
+        <text class="s2bV" x="225" y="184" text-anchor="middle">£13,606.64</text>
+        <text class="s2bS" x="225" y="210" text-anchor="middle">add across months: yes</text>
+        <text class="s2bH" x="470" y="42">A head count: active customers</text>
+        <text class="s2bS" x="470" y="60">the same person can buy in two months</text>
+        <text class="s2bH" x="558" y="122" text-anchor="middle">70</text>
+        <text class="s2bH" x="650" y="122" text-anchor="middle">107</text>
+        <text class="s2bH" x="742" y="122" text-anchor="middle">96</text>
+        <text class="s2bS" x="558" y="138" text-anchor="middle">Oct</text>
+        <text class="s2bS" x="650" y="138" text-anchor="middle">Nov</text>
+        <text class="s2bS" x="742" y="138" text-anchor="middle">Dec</text>
+        <text class="s2bV" x="655" y="198" text-anchor="middle">157 people, not 273</text>
+        <text class="s2bS" x="655" y="220" text-anchor="middle">add across months: no</text>
+        <text class="s2bH" x="40" y="276">A stock: active subscribers</text>
+        <text class="s2bS" x="40" y="294">one count at the end of each month</text>
+        <text class="s2bH" x="107" y="380.953" text-anchor="middle">247</text>
+        <text class="s2bS" x="107" y="428" text-anchor="middle">October</text>
+        <text class="s2bH" x="223" y="377.264" text-anchor="middle">273</text>
+        <text class="s2bS" x="223" y="428" text-anchor="middle">November</text>
+        <text class="s2bH" x="339" y="374" text-anchor="middle">296</text>
+        <text class="s2bS" x="339" y="428" text-anchor="middle">December</text>
+        <text class="s2bV" x="225" y="454" text-anchor="middle">296, the last one</text>
+        <text class="s2bH" x="470" y="276">A ratio: average order value</text>
+        <text class="s2bS" x="470" y="294">each region divides by its own orders</text>
+        <text class="s2bL" x="474" y="322">London</text>
+        <text class="s2bL" x="588" y="322">£23.82</text>
+        <text class="s2bS" x="789.2" y="322">152 orders</text>
+        <text class="s2bL" x="474" y="348">Rest of UK</text>
+        <text class="s2bL" x="588" y="348">£28.24</text>
+        <text class="s2bS" x="778.15" y="348">139 orders</text>
+        <text class="s2bL" x="474" y="374">Tokyo</text>
+        <text class="s2bL" x="588" y="374">£34.56</text>
+        <text class="s2bS" x="736.5" y="374">90 orders</text>
+        <text class="s2bL" x="474" y="400">Rest of Japan</text>
+        <text class="s2bL" x="588" y="400">£61.47</text>
+        <text class="s2bS" x="700.8" y="400">48 orders</text>
+        <text class="s2bV" x="655" y="438" text-anchor="middle">£31.72, not £148.09</text>
+        <text class="s2bS" x="655" y="458" text-anchor="middle">add across anything: no</text>
+        <text class="s2bN" x="440" y="494" text-anchor="middle">Ask one question first: if I add up these rows, do I count something twice, or divide by the wrong thing?</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a flow, a head count, a stock and a ratio behave in four different ways</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Four kinds of metric<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Flow.</strong> Revenue, orders, units. Something new arrives each day. You may add it across months, regions and channels. The technical word is <em>additive</em>.</p>
+        <p><strong>Head count.</strong> Active customers. Ada buys in October and in December and is still one person. Ask again for each total.</p>
+        <p><strong>Stock.</strong> Subscribers, inventory, a bank balance. You may add up regions, but not weeks. The technical word is <em>semi-additive</em>.</p>
+        <p><strong>Ratio.</strong> Average order value, refund rate. Never add it and never average it. Store its two parts, and divide at the end.</p>
+      </div>
+    </details>
+
+    <div id="sml-adds"></div>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Read the table above<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Every "yes" and "no" was found by asking twice: once for each row, and once for the total. Look at <code>active_customers</code>. It adds up by region, because each customer lives in one region. It does not add up by month or by channel.</p>
+        <p>The words "not offered" mean that the layer refused the question. Session 3 explains why.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Go deeper<span class="mini">1 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>For stocks and ratios inside a BI tool, see <a href="https://phoebefu6.github.io/learn-business-intelligence-with-phoebe/courses/b4-measures-that-mean.html">Measures that mean something&nbsp;↗</a>. For the fact tables that hold flows and stocks, see <a href="https://phoebefu6.github.io/learn-data-modeling-with-phoebe/courses/b7-fact-design.html">Data Modeling, fact design&nbsp;↗</a>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the lines of a definition</span>
+      <h2>What to write down</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Now write it. A definition has two readers. People need a name, a meaning and an owner. The compiler needs a table, a formula, a filter and a rule for time. Put both in the same place, or they will drift apart.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A definition of active_subscribers with seven labelled lines: the name tools ask for, the meaning in words, the person who decides, the table, what to add up, and the direction in which you must not add.">
+        <defs>
+          <filter id="s2cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="33" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s2cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s2cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s2cH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s2cS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s2cN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s2cM { font: 400 11.5px ui-monospace, Menlo, monospace; fill: #142324; }
+          .s2cA { font: 700 11px Inter, sans-serif; fill: #285153; }
+        </style>
+        <g filter="url(#s2cSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="230" y="24" width="420" height="340" rx="6" transform="rotate(-0.2 440 194)" fill="#FFFFFF" stroke="#285153" stroke-width="2.4"/>
+          <rect x="242" y="36" width="396" height="142" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.4"/>
+          <rect x="242" y="190" width="396" height="98" rx="6" fill="#FFFFFF" stroke="#C5D8D8" stroke-width="1.4"/>
+          <rect x="242" y="298" width="396" height="34" rx="6" fill="#ECBA8D" stroke="#6D3709" stroke-width="1.8"/>
+          <path d="M182 54 L236 54" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s2cAr)"/>
+          <path d="M182 106 L236 106" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s2cAr)"/>
+          <path d="M182 156 L236 156" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s2cAr)"/>
+          <path d="M696 210 L646 210" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s2cAr)"/>
+          <path d="M696 258 L646 258" fill="none" stroke="#3F6869" stroke-width="1.6" marker-end="url(#s2cAr)"/>
+          <path d="M696 314 L646 314" fill="none" stroke="#6D3709" stroke-width="1.6" marker-end="url(#s2cAr)"/>
+        </g>
+        <text class="s2cM" x="256" y="58">name: active_subscribers</text>
+        <text class="s2cM" x="256" y="104">description: Subscribers on the last</text>
+        <text class="s2cM" x="256" y="122">  Sunday of the period.</text>
+        <text class="s2cM" x="256" y="160">owner: Marketing</text>
+        <text class="s2cM" x="256" y="214">table: subscriber_weeks</text>
+        <text class="s2cM" x="256" y="254">agg: sum</text>
+        <text class="s2cM" x="256" y="272">expr: subscribers</text>
+        <text class="s2cM" x="256" y="318">last_over: snapshot_on</text>
+        <text class="s2cH" x="24" y="58">What tools ask for</text>
+        <text class="s2cS" x="24" y="75">short, stable, lower case</text>
+        <text class="s2cH" x="24" y="110">What it means</text>
+        <text class="s2cS" x="24" y="127">one plain sentence</text>
+        <text class="s2cH" x="24" y="160">Who decides</text>
+        <text class="s2cS" x="24" y="177">a role, not a committee</text>
+        <text class="s2cH" x="700" y="214">Where the rows are</text>
+        <text class="s2cS" x="700" y="231">one table, never two</text>
+        <text class="s2cH" x="700" y="262">What to add up</text>
+        <text class="s2cS" x="700" y="279">a column or a formula</text>
+        <text class="s2cH" x="700" y="318">Where not to add</text>
+        <text class="s2cS" x="700" y="335">take the last week instead</text>
+        <text class="s2cA" x="700" y="58">FOR PEOPLE</text>
+        <text class="s2cS" x="700" y="76">and for an AI assistant,</text>
+        <text class="s2cS" x="700" y="92">see session 5</text>
+        <text class="s2cA" x="24" y="262">FOR THE COMPILER</text>
+        <text class="s2cS" x="24" y="280">it turns these lines</text>
+        <text class="s2cS" x="24" y="296">into SQL</text>
+        <text class="s2cN" x="440" y="394" text-anchor="middle">Leave out colours, chart types and targets. They belong to one report, not to the metric.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one half is for people, the other half is for the compiler</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Line by line<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <div class="tablescroll"><table class="clean">
+          <tr><th>Line</th><th>What it settles</th><th>For revenue</th></tr>
+          <tr><td><code>name</code></td><td>What every tool asks for</td><td>revenue</td></tr>
+          <tr><td><code>description</code></td><td>What is in, what is out, which unit, which date</td><td>Goods value of delivered orders, in pounds, by order date. No delivery fee. Refunds left out.</td></tr>
+          <tr><td><code>owner</code></td><td>Who decides when two people disagree</td><td>Finance</td></tr>
+          <tr><td><code>table</code>, <code>agg</code>, <code>expr</code></td><td>What to add up</td><td>orders, sum, goods_value</td></tr>
+          <tr><td><code>filter</code></td><td>Which rows count</td><td>status = 'delivered'</td></tr>
+          <tr><td><code>last_over</code></td><td>For a stock: the date to take the last value of</td><td>not needed, revenue is a flow</td></tr>
+        </table></div>
+        <p>This is a small teaching format. Real products use other words for the same lines, and session 4 shows three of them.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>A ratio stores its parts<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Do not write a formula with a division into the definition. Point to two metrics that already exist. Then the layer can divide at any level, and a change to one part reaches the ratio by itself.</p>
+        <div class="prompt-box good"><span class="label">★ A ratio, by name</span>  - name: refund_rate
+    description: Refunded orders divided by shipped orders.
+    owner: Operations
+    type: ratio
+    numerator: refunded_orders
+    denominator: shipped_orders</div>
+        <p>dbt works like this too: a ratio metric names a numerator and a denominator. In Cube and LookML you write the division yourself, but between two measures and not between two columns.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Who owns it, and is it one metric or two?<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Finance counts revenue by arrival date for the month end. Marketing counts it by order date. Is that one metric with two views, or two metrics? People who do this work disagree.</p>
+        <p>One side says: keep one metric, and let the date be a choice in the question. The other side says: if the two numbers appear in the same meeting, give them two names, such as <code>revenue_ordered</code> and <code>revenue_delivered</code>.</p>
+        <p>A practical rule: if the two numbers would be added up differently, use two names. For filters and grain, see <a href="https://phoebefu6.github.io/learn-ai-infra-with-phoebe/courses/b6-semantic-bi.html">AI Infra, session b6&nbsp;↗</a>. For writing requirements in general, see <a href="https://phoebefu6.github.io/learn-requirements-specs-with-phoebe/">Requirements and Specs&nbsp;↗</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>The dbt documentation uses bank balances to explain a stock. A balance can be added across users, but not across days. Its setting for this is called <code>non_additive_dimension</code>, and it names the date column and whether to take the first or the last value. Snowflake uses the words <code>NON ADDITIVE BY</code> for the same idea.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Close the choices, then test what adds up</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First you bring twenty numbers down to one. Then you write a small test that finds out whether a metric can be added. You need Python 3.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three questions in a row. Is it one number divided by another? Then store the two parts. Does it count different people or things? Then ask again for every total. Is it a level at a moment? Then name the date to take the last value of. If all three answers are no, it is a flow and can be added.">
+        <defs>
+          <filter id="s2dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="45" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s2dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s2dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s2dH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s2dL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s2dS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s2dB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s2dN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+        </style>
+        <g filter="url(#s2dSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="40" width="172" height="74" rx="6" transform="rotate(-0.8 110 77)" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <path d="M110 118 L110 168" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s2dAr)"/>
+          <rect x="24" y="174" width="172" height="92" rx="6" transform="rotate(0.5 110 220)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M202 77 L234 77" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s2dAr)"/>
+          <rect x="238" y="40" width="172" height="74" rx="6" transform="rotate(0.6 324 77)" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <path d="M324 118 L324 168" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s2dAr)"/>
+          <rect x="238" y="174" width="172" height="92" rx="6" transform="rotate(-0.5 324 220)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M416 77 L448 77" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s2dAr)"/>
+          <rect x="452" y="40" width="172" height="74" rx="6" transform="rotate(-0.6 538 77)" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <path d="M538 118 L538 168" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s2dAr)"/>
+          <rect x="452" y="174" width="172" height="92" rx="6" transform="rotate(0.4 538 220)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M630 77 L662 77" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s2dAr)"/>
+          <rect x="670" y="34" width="186" height="88" rx="6" transform="rotate(0.6 763 78)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.4"/>
+        </g>
+        <text class="s2dL" x="110" y="72" text-anchor="middle">Is it one number</text>
+        <text class="s2dL" x="110" y="90" text-anchor="middle">divided by another?</text>
+        <text class="s2dB" x="122" y="146">yes</text>
+        <text class="s2dH" x="110" y="200" text-anchor="middle">Ratio</text>
+        <text class="s2dS" x="110" y="222" text-anchor="middle">store both parts,</text>
+        <text class="s2dS" x="110" y="239" text-anchor="middle">divide at the end</text>
+        <text class="s2dB" x="218" y="66" text-anchor="middle">no</text>
+        <text class="s2dL" x="324" y="72" text-anchor="middle">Does it count</text>
+        <text class="s2dL" x="324" y="90" text-anchor="middle">different people?</text>
+        <text class="s2dB" x="336" y="146">yes</text>
+        <text class="s2dH" x="324" y="200" text-anchor="middle">Distinct count</text>
+        <text class="s2dS" x="324" y="222" text-anchor="middle">ask again for</text>
+        <text class="s2dS" x="324" y="239" text-anchor="middle">every total</text>
+        <text class="s2dB" x="432" y="66" text-anchor="middle">no</text>
+        <text class="s2dL" x="538" y="72" text-anchor="middle">Is it a level</text>
+        <text class="s2dL" x="538" y="90" text-anchor="middle">at one moment?</text>
+        <text class="s2dB" x="550" y="146">yes</text>
+        <text class="s2dH" x="538" y="200" text-anchor="middle">Stock</text>
+        <text class="s2dS" x="538" y="222" text-anchor="middle">name the date,</text>
+        <text class="s2dS" x="538" y="239" text-anchor="middle">take the last</text>
+        <text class="s2dB" x="646" y="66" text-anchor="middle">no</text>
+        <text class="s2dH" x="763" y="64" text-anchor="middle">Flow</text>
+        <text class="s2dL" x="763" y="84" text-anchor="middle">add it up</text>
+        <text class="s2dL" x="763" y="102" text-anchor="middle">in any direction</text>
+        <text class="s2dN" x="440" y="304" text-anchor="middle">A flow has one limit: a join that repeats rows. That is a fault of the join, not of the metric. See session 3.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - three questions decide how a metric may be added</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>From 20 to 1.</strong> Go to the widget "How many answers does this definition allow?". Set the amount to goods only: 10 answers. Set the orders to delivered only: 4. Set the date: 2. Set the join: 1.</p>
+      </div>
+      <div class="step">
+        <p><strong>Try another order.</strong> Set everything back to <em>not written down</em>. Which single choice removes the most answers? Try each of the four alone.</p>
+      </div>
+      <div class="step">
+        <p><strong>Sort four metrics.</strong> Use the three questions above on: tins in the warehouse, delivery fees, visitors to the web shop, share of orders from the app. Write down flow, head count, stock or ratio.</p>
+      </div>
+      <div class="step">
+        <p><strong>Let the machine check.</strong> Save this as <code>adds.py</code> and run it. Before you do, guess the two lines for <code>active_customers</code>.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · does it add up? (constructed orders)</span>import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE orders (customer, month, goods)")
+db.executemany("INSERT INTO orders VALUES (?,?,?)", [
+    ("Ada", "Oct", 30), ("Ben", "Oct", 20), ("Ada", "Nov", 40),
+    ("Cho", "Nov", 25), ("Ada", "Dec", 10), ("Ben", "Dec", 35)])
+
+METRICS = {
+  "revenue":             "SUM(goods)",
+  "order_count":         "COUNT(*)",
+  "active_customers":    "COUNT(DISTINCT customer)",
+  "average_order_value": "1.0 * SUM(goods) / COUNT(*)",
+}
+
+def adds_up(formula, split):
+    total = db.execute(f"SELECT {formula} FROM orders").fetchone()[0]
+    rows = db.execute(f"SELECT {formula} FROM orders GROUP BY {split}").fetchall()
+    return total, sum(r[0] for r in rows)
+
+for name, formula in METRICS.items():
+    for split in ("month", "customer"):
+        total, added = adds_up(formula, split)
+        verdict = "yes" if abs(total - added) &lt; 1e-9 else "NO"
+        print(f"{name:20} by {split:9} total {total:7.2f}   rows added {added:7.2f}   {verdict}")</div>
+        <div class="prompt-box"><span class="label">What it prints</span>revenue              by month     total  160.00   rows added  160.00   yes
+revenue              by customer  total  160.00   rows added  160.00   yes
+order_count          by month     total    6.00   rows added    6.00   yes
+order_count          by customer  total    6.00   rows added    6.00   yes
+active_customers     by month     total    3.00   rows added    6.00   NO
+active_customers     by customer  total    3.00   rows added    3.00   yes
+average_order_value  by month     total   26.67   rows added   80.00   NO
+average_order_value  by customer  total   26.67   rows added   79.17   NO</div>
+      </div>
+      <div class="step">
+        <p><strong>Write three definitions.</strong> Use the six lines from Part 3. Take one flow, one ratio and one stock from your own work. Give them to a colleague and ask: what is still open?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 3</h2>
+      <span class="tag exercise">35 min</span>
+    </div>
+    <ol>
+      <li><strong>Take the metric from last session's homework</strong> and write its definition. List every choice that is still open.</li>
+      <li><strong>Give it to two colleagues.</strong> Ask each to calculate last month's value from your text alone. Compare the numbers.</li>
+      <li><strong>Go through one dashboard</strong> and mark every total row. Is it a flow, a head count, a stock or a ratio? Is the total right?</li>
+      <li><strong>Name an owner</strong> for three metrics. If you cannot, write down who would be asked first.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 2 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · When is a definition complete?</p>
+      <button class="qopt" type="button">A · When it is longer than one page</button>
+      <button class="qopt" type="button">B · When every manager has signed it</button>
+      <button class="qopt" type="button">C · When only one reading, and so one number, is possible</button>
+      <button class="qopt" type="button">D · When it contains SQL</button>
+      <p class="qwhy">With nothing written down, 24 readings give 20 numbers. Each line removes some. A complete definition can still be the wrong one, so people must agree too.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Active customers were 70, 107 and 96 in three months. How many were active in the quarter?</p>
+      <button class="qopt" type="button">A · 157, from a new question to the data</button>
+      <button class="qopt" type="button">B · 273, the sum</button>
+      <button class="qopt" type="button">C · 91, the average</button>
+      <button class="qopt" type="button">D · 107, the largest</button>
+      <p class="qwhy">Many people bought in more than one month. The sum counts them again. A head count has to be asked again for each total. On these rows the answer is 157.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · How should a layer store the refund rate?</p>
+      <button class="qopt" type="button">A · As a column with a percentage in every row</button>
+      <button class="qopt" type="button">B · As the average of the daily rates</button>
+      <button class="qopt" type="button">C · As text</button>
+      <button class="qopt" type="button">D · As two metrics, refunded orders and shipped orders</button>
+      <p class="qwhy">Store the parts and divide at the end. Then the rate is right for a day, a region or the whole quarter.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">24 readings, 20 numbers, and every yes and no about adding up</span><span class="note">Computed in your browser. A separate Python version gives the same values</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Ratio metrics name a numerator and a denominator</span><span class="note"><a href="https://docs.getdbt.com/docs/build/ratio">dbt docs, ratio metrics&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Bank balances and the non-additive dimension</span><span class="note"><a href="https://docs.getdbt.com/docs/build/semantic-models">dbt docs, semantic models&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">NON ADDITIVE BY</span><span class="note"><a href="https://docs.snowflake.com/en/user-guide/views-semantic/sql">Snowflake docs, semantic views in SQL&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Division between measures in Cube and LookML</span><span class="note"><a href="https://docs.cube.dev/reference/data-modeling/measures">Cube docs, measures&nbsp;↗</a>, <a href="https://docs.cloud.google.com/looker/docs/reference/param-measure-types">Looker docs, measure types&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Two date rules: one metric or two?</span><span class="note">Practitioners disagree. The rule on this page is a suggestion</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The definition format</span><span class="note">A small teaching format, not the format of any product</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Complete</b><span>Only one reading is possible. You can count them.</span></div>
+      <div class="cheat-item"><b>Flow</b><span>Add it in any direction, as long as no join repeats rows.</span></div>
+      <div class="cheat-item"><b>Head count</b><span>Ask again for every total.</span></div>
+      <div class="cheat-item"><b>Stock</b><span>Add across regions. Over time, take the last value.</span></div>
+      <div class="cheat-item"><b>Ratio</b><span>Store the two parts. Divide at the end.</span></div>
+      <div class="cheat-item"><b>Six lines</b><span>Name, description, owner, what to add up, filter, rule for time.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>You have a definition that people can read. In session 3 a machine reads it. You describe the tables and the joins, and a small compiler turns "revenue by region" into SQL.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 2 of 6 · learn-semantic-layer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="01-three-tools-three-answers.html">← Prev: Three tools, three answers</a> &nbsp;·&nbsp; <a href="03-build-one.html">Next: Build one: measures, dimensions, joins →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/sml-rows.js?v=2"></script>
+<script src="../assets/sml-live.js?v=2"></script>
+<script src="../assets/sml-widgets.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

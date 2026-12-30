@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. A dashboard, a finance sheet and a notebook give three October revenues from one orders table. Walk each gap back to its cause in your browser, and write one definition that all three can ask for.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Three tools, three answers - learn semantic layer with phoebe">
+<meta property="og:description" content="Session 1 of 6. £4,382, £2,992 and £5,607: the same month, the same table. Find out what each gap is made of.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/courses/01-three-tools-three-answers.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three tools, three answers - learn semantic layer with phoebe">
+<meta name="twitter:description" content="Session 1 of 6. One table, one month, three revenues.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · Three tools, three answers - learn semantic layer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-semantic-layer-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Semantic Layer with Phoebe · Session 1 of 6</div>
+    <h1>Three tools, three <span class="accent">answers</span></h1>
+    <p class="sub">Three people bring October revenue to the same meeting. The dashboard says £4,382. Finance says £2,992. The analyst says £5,607. Nobody made a typing error, and the data is fine. Tonight you find out what the gap is made of, and where a rule has to live so that this stops.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundations</span>
+      <span class="chip audience">Analysts, engineers and their managers</span>
+      <span class="chip audience">Basic SQL helps</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Three rules and one layer</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: three numbers, then one</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Everybody at Kettle &amp; Co agrees that revenue matters. Nobody has written down what it is. The company is constructed, and so are its 489 orders from October to December 2026. The queries are real, and they run in your browser.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can walk from one number to another and name every step. You can tell a choice from a mistake. You can say in one sentence what a semantic layer does.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers one question asked in three tools</span>
+      <h2>Three numbers, no error message</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Kettle &amp; Co is a constructed tea company. It sells tins, caddies and teapots in the UK and Japan. On a Monday, three people bring October revenue to the same meeting. They have three numbers.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three tools read the same orders table and answer the same question, October revenue. The dashboard adds up every order with the delivery fee: 4,382.25 pounds. The finance sheet takes delivered orders by delivery date: 2,991.52 pounds. The notebook joins the order lines first: 5,607.39 pounds.">
+        <defs>
+          <filter id="s1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1aH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s1aS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s1aV { font: 800 17px Inter, sans-serif; fill: #1E3D3E; }
+          .s1aN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+        </style>
+        <g filter="url(#s1aSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M380 40 L170 66" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1aAr)"/>
+          <rect x="50" y="72" width="240" height="172" rx="6" transform="rotate(-0.6 170 158)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M66 107 L274 107" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="66" y="178" width="208" height="48" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.8"/>
+          <path d="M170 306 L170 252" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1aAr)"/>
+          <path d="M440 40 L440 66" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1aAr)"/>
+          <rect x="320" y="72" width="240" height="172" rx="6" transform="rotate(0.5 440 158)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M336 107 L544 107" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="336" y="178" width="208" height="48" rx="6" fill="#F3F9F9" stroke="#285153" stroke-width="1.8"/>
+          <path d="M440 306 L440 252" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1aAr)"/>
+          <path d="M500 40 L710 66" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1aAr)"/>
+          <rect x="590" y="72" width="240" height="172" rx="6" transform="rotate(-0.4 710 158)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M606 107 L814 107" fill="none" stroke="#C1E0E1" stroke-width="1.6"/>
+          <rect x="606" y="178" width="208" height="48" rx="6" fill="#ECBA8D" stroke="#6D3709" stroke-width="1.8"/>
+          <path d="M710 306 L710 252" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1aAr)"/>
+          <rect x="170" y="310" width="540" height="66" rx="6" transform="rotate(0.2 440 343)" fill="url(#s1aHc)" stroke="#142324" stroke-width="2"/>
+          <rect x="290" y="322" width="300" height="42" rx="6" fill="#FFFFFF" stroke="#285153" stroke-width="1.6"/>
+        </g>
+        <text class="s1aH" x="440" y="30" text-anchor="middle">"What was revenue in October?"</text>
+        <text class="s1aH" x="66" y="98">The marketing dashboard</text>
+        <text class="s1aS" x="66" y="126">every order, any status</text>
+        <text class="s1aS" x="66" y="144">delivery fee included</text>
+        <text class="s1aS" x="66" y="162">by the day of the order</text>
+        <text class="s1aV" x="170" y="208" text-anchor="middle">£4,382.25</text>
+        <text class="s1aH" x="336" y="98">The finance sheet</text>
+        <text class="s1aS" x="336" y="126">delivered orders only</text>
+        <text class="s1aS" x="336" y="144">goods, no delivery fee</text>
+        <text class="s1aS" x="336" y="162">by the day it arrived</text>
+        <text class="s1aV" x="440" y="208" text-anchor="middle">£2,991.52</text>
+        <text class="s1aH" x="606" y="98">The analyst notebook</text>
+        <text class="s1aS" x="606" y="126">delivered orders only</text>
+        <text class="s1aS" x="606" y="144">goods, no delivery fee</text>
+        <text class="s1aS" x="606" y="162">joined to the order lines</text>
+        <text class="s1aV" x="710" y="208" text-anchor="middle">£5,607.39</text>
+        <text class="s1aH" x="440" y="340" text-anchor="middle">one orders table</text>
+        <text class="s1aS" x="440" y="356" text-anchor="middle">Kettle &amp; Co, October to December 2026</text>
+        <text class="s1aN" x="440" y="400" text-anchor="middle">Nobody changed the data. Each tool holds its own idea of the word revenue.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - same table, same month, same word, three queries that all ran without an error</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Read the three rules out loud<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>The dashboard</strong> adds up the full amount of every order placed in October. That includes the delivery fee. It also includes orders that were cancelled or paid back later.</p>
+        <p><strong>The finance sheet</strong> counts goods in delivered orders. It uses the day the parcel arrived, not the day of the order.</p>
+        <p><strong>The notebook</strong> counts goods in delivered orders by the day of the order. Then it joins the table of order lines, because somebody wanted to see the products. An order with three products is now there three times.</p>
+        <p>All three queries ran. All three charts look normal. Nobody in the room can see the rule behind the number.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>How far apart are they?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The largest number, £5,607.39, is 1.87 times the smallest, £2,991.52. That is not a rounding problem. A plan built on one of them would be wrong for the others.</p>
+        <p>The data itself is fine. These are 125 orders placed in October, and all three tools read the same rows. If you clean the table again, the three numbers stay as they are.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Is this the same as bad data?<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>No. Bad data means a row is missing, late or false. Here each row is right. The disagreement is about which rows count and what to add up.</p>
+        <p>Testing the rows is a different skill. For that, see <a href="https://phoebefu6.github.io/learn-data-observability-with-phoebe/">Data Observability&nbsp;↗</a>. For the leadership side of one agreed number, see <a href="https://phoebefu6.github.io/learn-business-intelligence-with-phoebe/courses/a3-one-number-one-truth.html">One number, one truth&nbsp;↗</a> in Business Intelligence.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers choices, mistakes and a bridge</span>
+      <h2>Every gap has a name</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Before you fix anything, find out what the gap is made of. Change one rule at a time until two numbers meet. Finance teams call this a bridge.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Each tool walked back to 3,291.56 pounds. Dashboard: 4,382.25, minus 248.50 of delivery fees, minus 842.19 of refunded and cancelled orders. Finance sheet: 2,991.52, plus 300.04 for eight orders that arrived in November. Notebook: 5,607.39, minus 2,315.83 counted more than once by the join.">
+        <defs>
+          <filter id="s1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1bH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s1bL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s1bS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s1bB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s1bN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+        </style>
+        <g filter="url(#s1bSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M342.404 44 L342.404 344" fill="none" stroke="#6D3709" stroke-width="2.4" stroke-dasharray="7 6"/>
+          <circle cx="557.023" cy="100" r="7" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <circle cx="508.125" cy="100" r="7" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M548.023 100 L517.125 100" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1bAr)"/>
+          <path d="M499.125 100 L347.404 100" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1bAr)"/>
+          <circle cx="283.364" cy="200" r="7" fill="#FFFFFF" stroke="#285153" stroke-width="2.2"/>
+          <path d="M292.364 200 L337.404 200" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1bAr)"/>
+          <circle cx="798.099" cy="300" r="7" fill="#ECBA8D" stroke="#6D3709" stroke-width="2.2"/>
+          <path d="M789.099 300 L347.404 300" fill="none" stroke="#6D3709" stroke-width="2" marker-end="url(#s1bAr)"/>
+          <path d="M226 344 L836 344" fill="none" stroke="#C1E0E1" stroke-width="1.8"/>
+        </g>
+        <text class="s1bB" x="342.404" y="30" text-anchor="middle">the written definition £3,291.56</text>
+        <text class="s1bH" x="24" y="100">Marketing dashboard</text>
+        <text class="s1bS" x="24" y="117">two different choices</text>
+        <text class="s1bL" x="557.023" y="86" text-anchor="middle">£4,382.25</text>
+        <text class="s1bL" x="508.125" y="86" text-anchor="middle"></text>
+        <text class="s1bS" x="571.023" y="104">delivery fees: - £248.50</text>
+        <text class="s1bS" x="356.404" y="122">refunded and cancelled: - £842.19</text>
+        <text class="s1bH" x="24" y="200">Finance sheet</text>
+        <text class="s1bS" x="24" y="217">one different choice</text>
+        <text class="s1bL" x="283.364" y="186" text-anchor="middle">£2,991.52</text>
+        <text class="s1bS" x="356.404" y="204">eight orders arrived in November: + £300.04</text>
+        <text class="s1bH" x="24" y="300">Analyst notebook</text>
+        <text class="s1bS" x="24" y="317">one mistake</text>
+        <text class="s1bL" x="798.099" y="286" text-anchor="middle">£5,607.39</text>
+        <text class="s1bB" x="570.355" y="288" text-anchor="middle">same order counted once per line: - £2,315.83</text>
+        <text class="s1bS" x="285.032" y="362" text-anchor="middle">£3,000</text>
+        <text class="s1bS" x="481.806" y="362" text-anchor="middle">£4,000</text>
+        <text class="s1bS" x="678.581" y="362" text-anchor="middle">£5,000</text>
+        <text class="s1bN" x="440" y="386" text-anchor="middle">Distances are drawn to scale. All values are computed from the same constructed orders.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every pound of the gap has a name, and only one of the three is a mistake</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two choices and one mistake<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Fees, refunds and dates are choices.</strong> A finance partner can have a good reason to count by arrival date. No SQL test can say which choice is right. People have to agree, and write it down.</p>
+        <p><strong>The join is a mistake.</strong> Nobody wants to count an order three times because it has three products. This one does not need a meeting. It needs a tool that notices.</p>
+        <p>Keep the two apart. A written definition settles the choices. A compiler that knows the tables prevents the mistake. A semantic layer needs both.</p>
+      </div>
+    </details>
+
+    <div id="sml-october"></div>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why the sheet only loses orders here<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The sheet is £300.04 lower because eight October orders arrived in November. In a normal month it would also gain orders placed in September that arrived in October.</p>
+        <p>These constructed rows start on 1 October, so that second half is missing. Over a long period the two date rules come close to each other. At each month end they do not.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>Airbnb had this problem at a much larger scale. In an interview with dbt Labs, Robert Chang describes the metrics platform it built, called Minerva, and its aim: define once, use everywhere. The work started in 2017 and took about four years. He also says he would not claim that this can easily be done in other organizations. Session 6 comes back to how it was done.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers definition, compiler, warehouse</span>
+      <h2>Put the rule in one place</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A semantic layer is a place between your tables and your tools. It holds the definition of each metric, and it writes the SQL. A tool no longer sends a query. It sends a name.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A dashboard, a spreadsheet, a notebook and an assistant send a request with a metric name and a split. The semantic layer holds the definition and writes the SQL. The warehouse runs it. The same number goes back to all four.">
+        <defs>
+          <filter id="s1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1cH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s1cL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s1cS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s1cB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+        </style>
+        <g filter="url(#s1cSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="52" width="138" height="44" rx="6" transform="rotate(-1 93 74)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M168 74 L296 118" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1cAr)"/>
+          <rect x="24" y="118" width="138" height="44" rx="6" transform="rotate(0.8 93 140)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M168 140 L296 152" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1cAr)"/>
+          <rect x="24" y="184" width="138" height="44" rx="6" transform="rotate(-0.6 93 206)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M168 206 L296 186" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1cAr)"/>
+          <rect x="24" y="250" width="138" height="44" rx="6" transform="rotate(1 93 272)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M168 272 L296 220" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1cAr)"/>
+          <rect x="304" y="48" width="300" height="262" rx="6" transform="rotate(0.2 454 179)" fill="#F3F9F9" stroke="#285153" stroke-width="2.4"/>
+          <rect x="324" y="90" width="260" height="106" rx="6" transform="rotate(-0.5 454 143)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2"/>
+          <path d="M454 200 L454 220" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1cAr)"/>
+          <rect x="324" y="226" width="260" height="66" rx="6" transform="rotate(0.4 454 259)" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <path d="M610 150 L700 150" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1cAr)"/>
+          <rect x="706" y="96" width="150" height="164" rx="6" transform="rotate(0.5 781 178)" fill="url(#s1cHc)" stroke="#142324" stroke-width="2"/>
+          <rect x="722" y="130" width="118" height="92" rx="6" fill="#FFFFFF" stroke="#285153" stroke-width="1.6"/>
+          <path d="M781 266 C781 346 420 338 176 336 C120 336 96 330 93 304" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s1cAr)"/>
+        </g>
+        <text class="s1cL" x="93" y="79" text-anchor="middle">Dashboard</text>
+        <text class="s1cL" x="93" y="145" text-anchor="middle">Spreadsheet</text>
+        <text class="s1cL" x="93" y="211" text-anchor="middle">Notebook</text>
+        <text class="s1cL" x="93" y="277" text-anchor="middle">AI assistant</text>
+        <text class="s1cS" x="212" y="38" text-anchor="middle">"revenue, by month"</text>
+        <text class="s1cH" x="454" y="74" text-anchor="middle">SEMANTIC LAYER</text>
+        <text class="s1cH" x="340" y="113">1 · the definition</text>
+        <text class="s1cL" x="340" y="134">revenue = sum of goods_value</text>
+        <text class="s1cL" x="340" y="153">where status is delivered</text>
+        <text class="s1cL" x="340" y="172">owner: Finance</text>
+        <text class="s1cH" x="340" y="249">2 · the compiler</text>
+        <text class="s1cS" x="340" y="269">finds the joins, writes the SQL</text>
+        <text class="s1cS" x="655" y="138" text-anchor="middle">SQL</text>
+        <text class="s1cH" x="781" y="158" text-anchor="middle">3 · warehouse</text>
+        <text class="s1cS" x="781" y="180" text-anchor="middle">runs the query,</text>
+        <text class="s1cS" x="781" y="196" text-anchor="middle">holds the rows</text>
+        <text class="s1cB" x="520" y="354" text-anchor="middle">the same £3,291.56 for all four</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the tools stop holding the definition and start asking for it</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three parts, one job each<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>The definition</strong> is a small text file. It says what to add up, which rows count, which date to use and who decides. You write one in session 2.</p>
+        <p><strong>The compiler</strong> turns a request such as "revenue by month" into SQL. It has to find the joins, and it has to notice when a join would repeat rows. You build one in session 3.</p>
+        <p><strong>The warehouse</strong> runs the SQL, as before. The layer does not replace it. In most products the layer stores no rows of its own unless you ask it to.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Semantic layer, metrics layer, metrics store<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The names overlap. <strong>Metrics store</strong> and <strong>metrics layer</strong> put the metric in the centre. <strong>Semantic layer</strong> usually also covers the tables, the joins and the names people use for the columns. Vendors use the three words differently, so ask what is in the box.</p>
+        <p>The names inside differ too. dbt has metrics. Cube, LookML and Databricks have measures. Session 4 puts them side by side.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>When you do not need one<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>You have one tool, one analyst and ten metrics. Then a page with ten written definitions does most of the work, and it costs an afternoon.</p>
+        <p>A layer starts to pay when the same metric has to appear in several tools, when people split it in ways nobody planned, or when an AI assistant asks the questions. It costs something too: time to write the definitions, a gate to pass before a new metric can be charted, and often a licence.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Make three numbers, then make one</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First you repeat the fight with five orders. Then you write the rule once and let three tools ask for it. You need Python 3. Nothing has to be installed.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five small orders. A0 was placed on 30 September and arrived on 2 October. A1 has two lines. A2 arrived in November. A3 was refunded. A4 is a November order. The written definition counts A1 and A2 only and gives 75.">
+        <defs>
+          <filter id="s1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s1dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1dH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s1dL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s1dV { font: 800 17px Inter, sans-serif; fill: #1E3D3E; }
+          .s1dN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s1dA { font: 700 11px Inter, sans-serif; fill: #285153; }
+        </style>
+        <g filter="url(#s1dSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="54" width="508" height="34" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.4"/>
+          <rect x="560" y="54" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="644" y="54" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="716" y="54" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="800" y="54" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="20" y="98" width="508" height="34" rx="6" fill="#FFFFFF" stroke="#C5D8D8" stroke-width="1.4"/>
+          <rect x="560" y="98" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="644" y="98" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="716" y="98" width="52" height="34" rx="6" fill="#ECBA8D" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="800" y="98" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="20" y="142" width="508" height="34" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.4"/>
+          <rect x="560" y="142" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="644" y="142" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="716" y="142" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="800" y="142" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="20" y="186" width="508" height="34" rx="6" fill="#FFFFFF" stroke="#C5D8D8" stroke-width="1.4"/>
+          <rect x="560" y="186" width="52" height="34" rx="6" fill="#C1E0E1" stroke="#285153" stroke-width="1.6"/>
+          <rect x="644" y="186" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="716" y="186" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="800" y="186" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="20" y="230" width="508" height="34" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.4"/>
+          <rect x="560" y="230" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="644" y="230" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="716" y="230" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <rect x="800" y="230" width="52" height="34" rx="6" fill="#FFFFFF" stroke="#E6EFF0" stroke-width="1.4"/>
+          <path d="M556 282 L856 282" fill="none" stroke="#142324" stroke-width="1.8"/>
+        </g>
+        <text class="s1dA" x="30" y="42">ORDER</text>
+        <text class="s1dA" x="98" y="42">ORDERED</text>
+        <text class="s1dA" x="184" y="42">ARRIVED</text>
+        <text class="s1dA" x="274" y="42">STATUS</text>
+        <text class="s1dA" x="372" y="42">GOODS</text>
+        <text class="s1dA" x="436" y="42">FEE</text>
+        <text class="s1dA" x="488" y="42">LINES</text>
+        <text class="s1dA" x="586" y="42" text-anchor="middle">Dashboard</text>
+        <text class="s1dA" x="670" y="42" text-anchor="middle">Sheet</text>
+        <text class="s1dA" x="742" y="42" text-anchor="middle">Notebook</text>
+        <text class="s1dA" x="826" y="42" text-anchor="middle">Agreed</text>
+        <text class="s1dL" x="30" y="76">A0</text>
+        <text class="s1dL" x="98" y="76">30 Sep</text>
+        <text class="s1dL" x="184" y="76">2 Oct</text>
+        <text class="s1dL" x="274" y="76">delivered</text>
+        <text class="s1dL" x="372" y="76">15</text>
+        <text class="s1dL" x="436" y="76">3.50</text>
+        <text class="s1dL" x="488" y="76">1</text>
+        <text class="s1dL" x="670" y="76" text-anchor="middle">15</text>
+        <text class="s1dL" x="30" y="120">A1</text>
+        <text class="s1dL" x="98" y="120">4 Oct</text>
+        <text class="s1dL" x="184" y="120">6 Oct</text>
+        <text class="s1dL" x="274" y="120">delivered</text>
+        <text class="s1dL" x="372" y="120">30</text>
+        <text class="s1dL" x="436" y="120">3.50</text>
+        <text class="s1dL" x="488" y="120">2</text>
+        <text class="s1dL" x="586" y="120" text-anchor="middle">33.50</text>
+        <text class="s1dL" x="670" y="120" text-anchor="middle">30</text>
+        <text class="s1dL" x="742" y="120" text-anchor="middle">60</text>
+        <text class="s1dL" x="826" y="120" text-anchor="middle">30</text>
+        <text class="s1dL" x="30" y="164">A2</text>
+        <text class="s1dL" x="98" y="164">30 Oct</text>
+        <text class="s1dL" x="184" y="164">2 Nov</text>
+        <text class="s1dL" x="274" y="164">delivered</text>
+        <text class="s1dL" x="372" y="164">45</text>
+        <text class="s1dL" x="436" y="164">0</text>
+        <text class="s1dL" x="488" y="164">1</text>
+        <text class="s1dL" x="586" y="164" text-anchor="middle">45</text>
+        <text class="s1dL" x="742" y="164" text-anchor="middle">45</text>
+        <text class="s1dL" x="826" y="164" text-anchor="middle">45</text>
+        <text class="s1dL" x="30" y="208">A3</text>
+        <text class="s1dL" x="98" y="208">12 Oct</text>
+        <text class="s1dL" x="184" y="208">14 Oct</text>
+        <text class="s1dL" x="274" y="208">refunded</text>
+        <text class="s1dL" x="372" y="208">20</text>
+        <text class="s1dL" x="436" y="208">3.50</text>
+        <text class="s1dL" x="488" y="208">1</text>
+        <text class="s1dL" x="586" y="208" text-anchor="middle">23.50</text>
+        <text class="s1dL" x="30" y="252">A4</text>
+        <text class="s1dL" x="98" y="252">3 Nov</text>
+        <text class="s1dL" x="184" y="252">5 Nov</text>
+        <text class="s1dL" x="274" y="252">delivered</text>
+        <text class="s1dL" x="372" y="252">25</text>
+        <text class="s1dL" x="436" y="252">3.50</text>
+        <text class="s1dL" x="488" y="252">1</text>
+        <text class="s1dH" x="530" y="302" text-anchor="end">sum</text>
+        <text class="s1dV" x="586" y="304" text-anchor="middle">102.00</text>
+        <text class="s1dV" x="670" y="304" text-anchor="middle">45.00</text>
+        <text class="s1dV" x="742" y="304" text-anchor="middle">105.00</text>
+        <text class="s1dV" x="826" y="304" text-anchor="middle">75.00</text>
+        <text class="s1dN" x="24" y="344">A1 has two lines. The notebook joins the lines first, so A1 is there twice: 30 + 30.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - do it by hand first: which rows does each rule take?</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Predict on paper.</strong> Take the picture above and cover the four columns on the right. Which rows does each rule take? Write down three sums before you go on.</p>
+      </div>
+      <div class="step">
+        <p><strong>Run the three rules.</strong> Save this as <code>three.py</code> and run it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · three tools, five orders (constructed)</span>import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE orders (order_id, ordered_on, delivered_on, status, goods, fee)")
+db.executemany("INSERT INTO orders VALUES (?,?,?,?,?,?)", [
+    ("A0", "2026-09-30", "2026-10-02", "delivered", 15, 3.5),
+    ("A1", "2026-10-04", "2026-10-06", "delivered", 30, 3.5),
+    ("A2", "2026-10-30", "2026-11-02", "delivered", 45, 0),
+    ("A3", "2026-10-12", "2026-10-14", "refunded",  20, 3.5),
+    ("A4", "2026-11-03", "2026-11-05", "delivered", 25, 3.5)])
+db.execute("CREATE TABLE order_lines (order_id, product)")
+db.executemany("INSERT INTO order_lines VALUES (?,?)",
+    [("A0", "tin"), ("A1", "tin"), ("A1", "teapot"), ("A2", "caddy"), ("A3", "tin"), ("A4", "tin")])
+
+tools = {
+  "dashboard": "SELECT SUM(goods + fee) FROM orders WHERE ordered_on LIKE '2026-10%'",
+  "sheet": "SELECT SUM(goods) FROM orders WHERE status = 'delivered' AND delivered_on LIKE '2026-10%'",
+  "notebook": """SELECT SUM(goods) FROM orders JOIN order_lines USING (order_id)
+                 WHERE status = 'delivered' AND ordered_on LIKE '2026-10%'""",
+}
+for name, sql in tools.items():
+    print(f"{name:10} {db.execute(sql).fetchone()[0]:7.2f}")</div>
+        <div class="prompt-box"><span class="label">What it prints</span>dashboard   102.00
+sheet        45.00
+notebook    105.00</div>
+      </div>
+      <div class="step">
+        <p><strong>Walk the bridge.</strong> In the widget above, start from <em>Marketing dashboard</em>. Change one choice at a time until you reach £3,291.56. Then do the same for the other two tools.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write the rule once.</strong> Add these lines at the end of the file. The rule is now data, not a query. The function <code>ask</code> is a very small compiler.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · one definition, three askers</span>REVENUE = {"sum": "goods", "where": "status = 'delivered'", "date": "ordered_on"}
+
+def ask(metric, month):
+    sql = f"SELECT SUM({metric['sum']}) FROM orders WHERE {metric['where']} AND {metric['date']} LIKE '{month}%'"
+    return db.execute(sql).fetchone()[0]
+
+for tool in tools:
+    print(f"{tool:10} asks for revenue: {ask(REVENUE, '2026-10'):.2f}")</div>
+        <div class="prompt-box"><span class="label">It now also prints</span>dashboard  asks for revenue: 75.00
+sheet      asks for revenue: 75.00
+notebook   asks for revenue: 75.00</div>
+      </div>
+      <div class="step">
+        <p><strong>Change your mind.</strong> Finance decides to count by arrival date. Change one word in <code>REVENUE</code> and run it again. All three tools move to 45.00 together. That is the point of the layer: agreeing is still hard, but changing is now one edit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Pick one metric at work</strong> that appears in at least two tools. Write down both numbers for the same month.</li>
+      <li><strong>Build the bridge.</strong> Find the rule in each tool. Change one thing at a time until the numbers meet, or until you can say what is left.</li>
+      <li><strong>Sort each step</strong> into choice or mistake. Write the name of the person who can decide each choice.</li>
+      <li><strong>Count the places</strong> where the rule for this metric is written today. Dashboards, sheets, notebooks and saved queries all count.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Three tools give three revenues, and every query ran without an error. What is the most likely cause?</p>
+      <button class="qopt" type="button">A · The warehouse lost some rows</button>
+      <button class="qopt" type="button">B · Each tool holds its own rule for what to add up</button>
+      <button class="qopt" type="button">C · One of the charts is out of date</button>
+      <button class="qopt" type="button">D · The database rounds differently</button>
+      <p class="qwhy">All three read the same rows. They differ in amount, status, date and join. Those rules sit inside each tool, where nobody else can see them.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">2 · Which part of the gap is a mistake and not a choice?</p>
+      <button class="qopt" type="button">A · Counting by the day the parcel arrived</button>
+      <button class="qopt" type="button">B · Leaving out the delivery fee</button>
+      <button class="qopt" type="button">C · Counting an order once for each of its lines</button>
+      <button class="qopt" type="button">D · Leaving out refunded orders</button>
+      <p class="qwhy">Dates, fees and refunds can be argued either way, so people must agree. Nobody wants the same order counted three times. A compiler that knows the tables can prevent that.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · What does a tool send to a semantic layer?</p>
+      <button class="qopt" type="button">A · The name of a metric and how to split it</button>
+      <button class="qopt" type="button">B · A finished SQL query</button>
+      <button class="qopt" type="button">C · A copy of its rows</button>
+      <button class="qopt" type="button">D · A screenshot of the chart</button>
+      <p class="qwhy">The tool asks for revenue by month. The layer looks up the definition and writes the SQL. That is why every tool gets the same number.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The three revenues and every step of the bridge</span><span class="note">Computed in your browser. A separate Python version gives the same values</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A semantic layer turns a metric request into SQL</span><span class="note"><a href="https://docs.getdbt.com/docs/build/join-logic">dbt docs, join logic&nbsp;↗</a>, <a href="https://docs.snowflake.com/en/user-guide/views-semantic/querying">Snowflake docs, querying semantic views&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">By default the dbt layer does not store results</span><span class="note"><a href="https://docs.getdbt.com/docs/use-dbt-semantic-layer/sl-faqs">dbt docs, Semantic Layer FAQs&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Minerva: aim, timeline and the warning about other companies</span><span class="note"><a href="https://roundup.getdbt.com/p/ep-1-robert-chang-on-scaling-metrics">Interview with Robert Chang, The Analytics Engineering Podcast&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Semantic layer, metrics layer, metrics store</span><span class="note">Used differently by different vendors. The split here is a working one, not a standard</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Kettle &amp; Co, its orders and its three tools</span><span class="note">Constructed. The size of the gaps belongs to these rows, not to your company</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>The symptom</b><span>Three tools, one table, three numbers, no error.</span></div>
+      <div class="cheat-item"><b>The bridge</b><span>Change one rule at a time until two numbers meet.</span></div>
+      <div class="cheat-item"><b>Choice</b><span>Fee, status, date. People agree and write it down.</span></div>
+      <div class="cheat-item"><b>Mistake</b><span>A join that repeats rows. The tool should notice.</span></div>
+      <div class="cheat-item"><b>The layer</b><span>Definition, compiler, warehouse. Tools send a name, not a query.</span></div>
+      <div class="cheat-item"><b>Not yet</b><span>One tool, one analyst, ten metrics: a written page is enough.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>You have seen how four small choices give three numbers. How many numbers could those four choices give? Session 2 counts them. Then it writes the definition that leaves only one.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-semantic-layer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="02-what-a-metric-definition-holds.html">Next: What a metric definition holds →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/sml-rows.js?v=2"></script>
+<script src="../assets/sml-live.js?v=2"></script>
+<script src="../assets/sml-widgets.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>

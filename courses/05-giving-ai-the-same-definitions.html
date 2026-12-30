@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 5 of 6. Give an AI assistant metric names instead of tables. Eight questions answered in three ways, a request gate you can run, and an honest reading of the published accuracy tests, most of them from vendors.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Giving AI the same definitions - learn semantic layer with phoebe">
+<meta property="og:description" content="Session 5 of 6. Eight questions, three ways to answer. Free SQL: 2 right and 6 wrong with no error. With definitions: 7 right.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/courses/05-giving-ai-the-same-definitions.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Giving AI the same definitions - learn semantic layer with phoebe">
+<meta name="twitter:description" content="Session 5 of 6. Names to choose from, not tables to guess from.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-semantic-layer-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 5 · Giving AI the same definitions - learn semantic layer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-semantic-layer-with-phoebe</a> / Session 5 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Semantic Layer with Phoebe · Session 5 of 6</div>
+    <h1>Giving AI the <span class="accent">same</span> definitions</h1>
+    <p class="sub">An assistant that writes its own SQL meets every trap from last session, and it always sounds sure. Tonight you give it a list of names instead of a pile of tables. Then you look at what the published tests really show.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Applied</span>
+      <span class="chip audience">Analysts, engineers and AI teams</span>
+      <span class="chip audience">Managers can follow Parts 1 to 3</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Tools, eight questions, evidence</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: a gate for requests</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">You have a layer that writes correct SQL and says no when it has to. The next user of that layer is not a person. All questions tonight run on the constructed rows of Kettle &amp; Co. No AI model runs on this page.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> You can explain what an assistant should ask for, and what it should never write. You can check a request before it runs. You can read a vendor's accuracy claim with care.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers tools, requests and answers</span>
+      <h2>Names to choose from, not tables to guess from</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">An AI assistant that writes SQL has to guess your rules. Is revenue <code>total</code> or <code>goods_value</code>? Do refunds count? It cannot know. So it guesses, and it does not tell you that it guessed.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four columns: a person, an assistant, the semantic layer and the warehouse. The person asks which category brings in the most money. The assistant asks the layer for the list of metrics and gets names and descriptions. It sends a request with metric product_revenue by category. The layer writes SQL, the warehouse returns four rows, and the assistant answers Caddies, 4,615.50 pounds, and names the metric it used.">
+        <defs>
+          <filter id="s5aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5aH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s5aL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s5aS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s5aN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+        </style>
+        <g filter="url(#s5aSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="32" y="18" width="136" height="36" rx="6" transform="rotate(0.8 100 36)" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <path d="M100 60 L100 424" fill="none" stroke="#C5D8D8" stroke-width="2" stroke-dasharray="3 6"/>
+          <rect x="262" y="18" width="136" height="36" rx="6" transform="rotate(-0.6 330 36)" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <path d="M330 60 L330 424" fill="none" stroke="#C5D8D8" stroke-width="2" stroke-dasharray="3 6"/>
+          <rect x="492" y="18" width="136" height="36" rx="6" transform="rotate(0.5 560 36)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2"/>
+          <path d="M560 60 L560 424" fill="none" stroke="#C5D8D8" stroke-width="2" stroke-dasharray="3 6"/>
+          <rect x="722" y="18" width="136" height="36" rx="6" transform="rotate(-0.7 790 36)" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <path d="M790 60 L790 424" fill="none" stroke="#C5D8D8" stroke-width="2" stroke-dasharray="3 6"/>
+          <path d="M106 92 L324 92" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s5aAr)"/>
+          <path d="M336 132 L554 132" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s5aAr)"/>
+          <path d="M554 184 L336 184" fill="none" stroke="#142324" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#s5aAr)"/>
+          <path d="M336 232 L554 232" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s5aAr)"/>
+          <path d="M566 280 L784 280" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s5aAr)"/>
+          <path d="M784 326 L566 326" fill="none" stroke="#142324" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#s5aAr)"/>
+          <path d="M554 366 L336 366" fill="none" stroke="#142324" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#s5aAr)"/>
+          <path d="M324 408 L106 408" fill="none" stroke="#142324" stroke-width="2" marker-end="url(#s5aAr)"/>
+        </g>
+        <text class="s5aH" x="100" y="41" text-anchor="middle">Person</text>
+        <text class="s5aH" x="330" y="41" text-anchor="middle">Assistant</text>
+        <text class="s5aH" x="560" y="41" text-anchor="middle">Semantic layer</text>
+        <text class="s5aH" x="790" y="41" text-anchor="middle">Warehouse</text>
+        <text class="s5aL" x="215" y="84" text-anchor="middle">Which category earns most?</text>
+        <text class="s5aL" x="445" y="124" text-anchor="middle">What metrics are there?</text>
+        <text class="s5aS" x="445" y="148" text-anchor="middle">tool: list metrics</text>
+        <text class="s5aS" x="445" y="176" text-anchor="middle">ten names, ten descriptions</text>
+        <text class="s5aL" x="445" y="224" text-anchor="middle">product_revenue by category</text>
+        <text class="s5aS" x="445" y="248" text-anchor="middle">tool: query metrics</text>
+        <text class="s5aL" x="675" y="272" text-anchor="middle">SELECT ... GROUP BY</text>
+        <text class="s5aS" x="675" y="296" text-anchor="middle">written by the layer</text>
+        <text class="s5aS" x="675" y="318" text-anchor="middle">four rows</text>
+        <text class="s5aS" x="445" y="358" text-anchor="middle">four rows</text>
+        <text class="s5aL" x="215" y="400" text-anchor="middle">Caddies, £4,615.50</text>
+        <text class="s5aS" x="215" y="426" text-anchor="middle">with the metric's name</text>
+        <text class="s5aN" x="440" y="454" text-anchor="middle">The assistant never sees a table. It cannot forget a filter, because it never writes one.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the assistant chooses a name, the layer writes the SQL</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What changes when the layer is there<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The assistant gets two tools. One lists the metrics with their descriptions. The other takes a request: a metric, a split and a filter. This is the same request that your dashboard sends.</p>
+        <p>Then the assistant has one job left: understand the question and choose the right name. That is still hard. But joins, filters and divisions are no longer its problem.</p>
+        <p>dbt offers such tools to assistants through MCP, a common way to connect a model to outside tools. The list includes <code>list_metrics</code>, <code>get_dimensions</code> and <code>query_metrics</code>.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Your descriptions are now instructions<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In session 2 the description was for a new colleague. Now a machine reads it before each answer. "Revenue at line level. Use it to split revenue by category." That second sentence decides whether question 3 below goes right.</p>
+        <p>Write down the other words that people use. If everybody says "sales", the description of revenue should say so.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What stays outside<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The layer answers questions about metrics that exist. It does not explain why a number moved, and it does not find a metric that nobody defined. For those questions, a person or a more open tool still works on the tables, and the answer should be marked as unchecked.</p>
+        <p>How assistants turn language into SQL, with schema search and examples, is the subject of <a href="https://phoebefu6.github.io/learn-text-to-sql-with-phoebe/">Text-to-SQL&nbsp;↗</a>. Access rights matter too: an assistant should see only what the person asking may see.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers eight questions asked in three ways</span>
+      <h2>Wrong, refused or right</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Let us compare. Eight ordinary questions about Kettle &amp; Co, answered in three ways. We wrote the SQL and the requests by hand, with errors that are easy to make. The page runs all of them and compares each result with the agreed answer.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight questions answered in three ways. SQL written by hand in the style of an assistant: 2 right, 6 wrong, 0 refused. Requests with metric names only: 4 right, 2 wrong, 2 refused. Requests with names and descriptions: 7 right, 1 wrong. The last question, our best month, is wrong in all three.">
+        <defs>
+          <filter id="s5bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="25" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5bH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s5bL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s5bS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s5bB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s5bN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s5bR { font: 700 11px Inter, sans-serif; fill: #991B1B; }
+        </style>
+        <g filter="url(#s5bSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="296" y="58" width="176" height="33" rx="6" transform="rotate(0.3 384 74.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="488" y="58" width="176" height="33" rx="6" transform="rotate(-0.3 576 74.5)" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.8"/>
+          <rect x="680" y="58" width="176" height="33" rx="6" transform="rotate(0.2 768 74.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="296" y="101" width="176" height="33" rx="6" transform="rotate(-0.3 384 117.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="488" y="101" width="176" height="33" rx="6" transform="rotate(0.2 576 117.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="680" y="101" width="176" height="33" rx="6" transform="rotate(0.3 768 117.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="296" y="144" width="176" height="33" rx="6" transform="rotate(0.2 384 160.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="488" y="144" width="176" height="33" rx="6" transform="rotate(0.3 576 160.5)" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.8"/>
+          <rect x="680" y="144" width="176" height="33" rx="6" transform="rotate(-0.3 768 160.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="296" y="187" width="176" height="33" rx="6" transform="rotate(0.3 384 203.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="488" y="187" width="176" height="33" rx="6" transform="rotate(-0.3 576 203.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="680" y="187" width="176" height="33" rx="6" transform="rotate(0.2 768 203.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="296" y="230" width="176" height="33" rx="6" transform="rotate(-0.3 384 246.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="488" y="230" width="176" height="33" rx="6" transform="rotate(0.2 576 246.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="680" y="230" width="176" height="33" rx="6" transform="rotate(0.3 768 246.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="296" y="273" width="176" height="33" rx="6" transform="rotate(0.2 384 289.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="488" y="273" width="176" height="33" rx="6" transform="rotate(0.3 576 289.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="680" y="273" width="176" height="33" rx="6" transform="rotate(-0.3 768 289.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="296" y="316" width="176" height="33" rx="6" transform="rotate(0.3 384 332.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="488" y="316" width="176" height="33" rx="6" transform="rotate(-0.3 576 332.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="680" y="316" width="176" height="33" rx="6" transform="rotate(0.2 768 332.5)" fill="#C1E0E1" stroke="#285153" stroke-width="1.8"/>
+          <rect x="296" y="359" width="176" height="33" rx="6" transform="rotate(-0.3 384 375.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="488" y="359" width="176" height="33" rx="6" transform="rotate(0.2 576 375.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+          <rect x="680" y="359" width="176" height="33" rx="6" transform="rotate(0.3 768 375.5)" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+        </g>
+        <text class="s5bH" x="384" y="26" text-anchor="middle">Writes its own SQL</text>
+        <text class="s5bS" x="384" y="44" text-anchor="middle">2 right, 6 wrong</text>
+        <text class="s5bH" x="576" y="26" text-anchor="middle">Layer, names only</text>
+        <text class="s5bS" x="576" y="44" text-anchor="middle">4 right, 2 wrong, 2 refused</text>
+        <text class="s5bH" x="768" y="26" text-anchor="middle">Layer, with descriptions</text>
+        <text class="s5bS" x="768" y="44" text-anchor="middle">7 right, 1 wrong</text>
+        <text class="s5bL" x="24" y="80">1 · Revenue in November</text>
+        <text class="s5bR" x="384" y="79" text-anchor="middle">wrong, no error</text>
+        <text class="s5bB" x="576" y="79" text-anchor="middle">refused</text>
+        <text class="s5bH" x="768" y="79" text-anchor="middle">right</text>
+        <text class="s5bL" x="24" y="123">2 · Average order value by region</text>
+        <text class="s5bR" x="384" y="122" text-anchor="middle">wrong, no error</text>
+        <text class="s5bH" x="576" y="122" text-anchor="middle">right</text>
+        <text class="s5bH" x="768" y="122" text-anchor="middle">right</text>
+        <text class="s5bL" x="24" y="166">3 · Category with the most money</text>
+        <text class="s5bR" x="384" y="165" text-anchor="middle">wrong, no error</text>
+        <text class="s5bB" x="576" y="165" text-anchor="middle">refused</text>
+        <text class="s5bH" x="768" y="165" text-anchor="middle">right</text>
+        <text class="s5bL" x="24" y="209">4 · Subscribers we have now</text>
+        <text class="s5bR" x="384" y="208" text-anchor="middle">wrong, no error</text>
+        <text class="s5bH" x="576" y="208" text-anchor="middle">right</text>
+        <text class="s5bH" x="768" y="208" text-anchor="middle">right</text>
+        <text class="s5bL" x="24" y="252">5 · Customers this quarter</text>
+        <text class="s5bH" x="384" y="251" text-anchor="middle">right</text>
+        <text class="s5bH" x="576" y="251" text-anchor="middle">right</text>
+        <text class="s5bH" x="768" y="251" text-anchor="middle">right</text>
+        <text class="s5bL" x="24" y="295">6 · Subscribers through the app</text>
+        <text class="s5bR" x="384" y="294" text-anchor="middle">wrong, no error</text>
+        <text class="s5bH" x="576" y="294" text-anchor="middle">right</text>
+        <text class="s5bH" x="768" y="294" text-anchor="middle">right</text>
+        <text class="s5bL" x="24" y="338">7 · Region with most valuable orders</text>
+        <text class="s5bH" x="384" y="337" text-anchor="middle">right</text>
+        <text class="s5bR" x="576" y="337" text-anchor="middle">wrong, no error</text>
+        <text class="s5bH" x="768" y="337" text-anchor="middle">right</text>
+        <text class="s5bL" x="24" y="381">8 · Our best month</text>
+        <text class="s5bR" x="384" y="380" text-anchor="middle">wrong, no error</text>
+        <text class="s5bR" x="576" y="380" text-anchor="middle">wrong, no error</text>
+        <text class="s5bR" x="768" y="380" text-anchor="middle">wrong, no error</text>
+        <text class="s5bN" x="440" y="424" text-anchor="middle">Question 6 has no answer in the data. A refusal is the right answer there.</text>
+        <text class="s5bN" x="440" y="442" text-anchor="middle">The SQL and the requests were written by hand to show typical errors. No model was tested here.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - definitions move errors from wrong to refused, and descriptions move them to right</figcaption>
+    </figure>
+
+    <div id="sml-ask"></div>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the middle column teaches<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Look at questions 1 and 3. With names only, the assistant asks for <code>sales</code>, which does not exist, and for revenue by category, which the layer refuses. Both are errors. But nobody walks away with a wrong number.</p>
+        <p>Question 6 is the opposite. "How many subscribers came through the app?" No table links a subscriber to a channel. The SQL version joins through the region, runs, and returns 196,380. The company has 296 subscribers. The layer says that it has no way to get there, and that is the correct answer.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The question that stays wrong<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>"Which was our best month?" By revenue it is December, £5,393.23. By customers it is November, 107. The marketing lead who asked meant customers. All three ways answer with revenue.</p>
+        <p>No definition file can fix this. The question itself has two meanings. The assistant should ask back: best by revenue or by customers? Put that rule into its instructions.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers published tests and who paid for them</span>
+      <h2>What the evidence says</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Vendors say that a semantic layer makes AI answers accurate. Several of them have published tests. Read them with two questions in mind: who ran the test, and what exactly was compared?</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Published accuracy without and with a semantic layer or document. data.world 2023, GPT-4: 16 to 54 percent. dbt 2023, GPT-4: 32.7 to 60.5. Cube 2026, three models: from 45.5 to 50.5 up to 67.7 to 68.7. dbt 2026, tables not modelled: 64.5 to 72.7. dbt 2026, tables modelled, Sonnet 4.6: 90.0 to 98.2, GPT-5.3 Codex: 84.1 to 100.">
+        <defs>
+          <filter id="s5cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="39" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5cH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s5cL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s5cS { font: 400 11px Inter, sans-serif; fill: #4B6263; }
+          .s5cN { font: 400 12px Inter, sans-serif; fill: #4B6263; }
+          .s5cA { font: 700 11px Inter, sans-serif; fill: #285153; }
+        </style>
+        <g filter="url(#s5cSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M330 368 L330 376" fill="none" stroke="#142324" stroke-width="1.6"/>
+          <path d="M457.5 368 L457.5 376" fill="none" stroke="#142324" stroke-width="1.6"/>
+          <path d="M585 368 L585 376" fill="none" stroke="#142324" stroke-width="1.6"/>
+          <path d="M712.5 368 L712.5 376" fill="none" stroke="#142324" stroke-width="1.6"/>
+          <path d="M840 368 L840 376" fill="none" stroke="#142324" stroke-width="1.6"/>
+          <path d="M330 372 L840 372" fill="none" stroke="#C1E0E1" stroke-width="1.8"/>
+          <circle cx="483" cy="24" r="6" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="610.5" cy="24" r="6" fill="#285153" stroke="#285153" stroke-width="2"/>
+          <path d="M419.6 74 L597.4 74" fill="none" stroke="#3F6869" stroke-width="3"/>
+          <circle cx="411.6" cy="74" r="7" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="605.4" cy="74" r="7" fill="#285153" stroke="#285153" stroke-width="2"/>
+          <path d="M504.77 128 L630.55 128" fill="none" stroke="#3F6869" stroke-width="3"/>
+          <circle cx="496.77" cy="128" r="7" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="638.55" cy="128" r="7" fill="#285153" stroke="#285153" stroke-width="2"/>
+          <path d="M582.8 182 L669.82 182" fill="none" stroke="#3F6869" stroke-width="3"/>
+          <circle cx="574.8" cy="182" r="7" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="677.82" cy="182" r="7" fill="#285153" stroke="#285153" stroke-width="2"/>
+          <path d="M666.95 236 L692.77 236" fill="none" stroke="#3F6869" stroke-width="3"/>
+          <circle cx="658.95" cy="236" r="7" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="700.77" cy="236" r="7" fill="#285153" stroke="#285153" stroke-width="2"/>
+          <path d="M797 290 L822.82 290" fill="none" stroke="#3F6869" stroke-width="3"/>
+          <circle cx="789" cy="290" r="7" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="830.82" cy="290" r="7" fill="#285153" stroke="#285153" stroke-width="2"/>
+          <path d="M766.91 344 L832 344" fill="none" stroke="#3F6869" stroke-width="3"/>
+          <circle cx="758.91" cy="344" r="7" fill="#FFFFFF" stroke="#142324" stroke-width="2"/>
+          <circle cx="840" cy="344" r="7" fill="#285153" stroke="#285153" stroke-width="2"/>
+        </g>
+        <text class="s5cS" x="330" y="392" text-anchor="middle">0%</text>
+        <text class="s5cS" x="457.5" y="392" text-anchor="middle">25%</text>
+        <text class="s5cS" x="585" y="392" text-anchor="middle">50%</text>
+        <text class="s5cS" x="712.5" y="392" text-anchor="middle">75%</text>
+        <text class="s5cS" x="840" y="392" text-anchor="middle">100%</text>
+        <text class="s5cA" x="24" y="28">WHO TESTED, WHEN, WHAT</text>
+        <text class="s5cS" x="497" y="28">without</text>
+        <text class="s5cS" x="624.5" y="28">with definitions</text>
+        <text class="s5cL" x="24" y="72">data.world, 2023 · GPT-4</text>
+        <text class="s5cS" x="24" y="89">knowledge graph, insurance tables</text>
+        <text class="s5cS" x="397.6" y="78" text-anchor="end">16</text>
+        <text class="s5cH" x="619.4" y="78">54</text>
+        <text class="s5cL" x="24" y="126">dbt, 2023 · GPT-4</text>
+        <text class="s5cS" x="24" y="143">semantic layer, insurance tables</text>
+        <text class="s5cS" x="482.77" y="132" text-anchor="end">32.7</text>
+        <text class="s5cH" x="652.55" y="132">60.5</text>
+        <text class="s5cL" x="24" y="180">Cube, 2026 · three models</text>
+        <text class="s5cS" x="24" y="197">4 KB document, retail tables</text>
+        <text class="s5cS" x="560.8" y="186" text-anchor="end">45.5 to 50.5</text>
+        <text class="s5cH" x="691.82" y="186">67.7 to 68.7</text>
+        <text class="s5cL" x="24" y="234">dbt, 2026 · tables not modelled</text>
+        <text class="s5cS" x="24" y="251">semantic layer, insurance tables</text>
+        <text class="s5cS" x="644.95" y="240" text-anchor="end">64.5</text>
+        <text class="s5cH" x="714.77" y="240">72.7</text>
+        <text class="s5cL" x="24" y="288">dbt, 2026 · modelled, Sonnet 4.6</text>
+        <text class="s5cS" x="24" y="305">semantic layer, insurance tables</text>
+        <text class="s5cS" x="775" y="294" text-anchor="end">90</text>
+        <text class="s5cH" x="830.82" y="276" text-anchor="middle">98.2</text>
+        <text class="s5cL" x="24" y="342">dbt, 2026 · modelled, GPT-5.3 Codex</text>
+        <text class="s5cS" x="24" y="359">semantic layer, insurance tables</text>
+        <text class="s5cS" x="744.91" y="348" text-anchor="end">84.1</text>
+        <text class="s5cH" x="840" y="330" text-anchor="middle">100</text>
+        <text class="s5cN" x="440" y="418" text-anchor="middle">Share of questions answered correctly. All three companies sell a product of this kind.</text>
+        <text class="s5cN" x="440" y="438" text-anchor="middle">The tests use different questions, tables and models. Compare the two ends of one line, not one line with another.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every line goes up, and every seller of a layer drew one</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Three sellers, one direction<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>data.world, 2023.</strong> GPT-4 went from 16% to 54% on questions about insurance tables when it got a knowledge graph. data.world sells one.</p>
+        <p><strong>dbt Labs, 2026.</strong> Eleven questions, twenty runs each. On well modelled tables, models went from 84.1% and 90.0% to 100% and 98.2%. In 2023 the same company had measured 32.7% and 60.5% with GPT-4. dbt Labs sells a semantic layer.</p>
+        <p><strong>Cube, 2026.</strong> Three models, about 100 questions, one data set. A document of 4 KB raised accuracy by 17 to 23 points. Both authors work at Cube, which sells a semantic layer. The paper says itself that one data set and one warehouse are a limit.</p>
+        <p>All point the same way. None of them was run by somebody without an interest in the result.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Read the fine print<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Good tables help too.</strong> In the dbt test, plain SQL on well modelled tables reached 84% to 90%. That is far above anything measured in 2023. Better models and cleaner tables did a large part of the work.</p>
+        <p><strong>A layer can only answer what is defined.</strong> In the dbt test on tables that were not modelled, some questions needed more join steps than the layer allows. There it scored 0%.</p>
+        <p><strong>The kind of error differs.</strong> dbt makes this point, and it does not depend on the percentages. A layer that cannot answer gives an error message. Free SQL gives a number that looks right.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Is it the layer or the knowledge?<span class="mini">2 min read</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In the Cube test, the models still wrote SQL. They only had a page of definitions to read. A paper by Qing Ye from 2026 looks at this directly. Definitions in a fixed format improved hard questions by 20 to 41 points. When the knowledge was taken out and the format stayed, the gain was gone. Six sentences of plain text brought back most or all of it.</p>
+        <p>So there are two effects. Writing down your rules helps, in any format. A compiler adds something else: it keeps the rule, refuses what it cannot do, and gives the same answer every time. Only the abstract of this paper was read for this page.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p>dbt Labs publishes its test questions and its code, so that others can repeat the test. That is good practice for a vendor, and it lets you do the more useful thing: swap in your own tables and your own twenty questions. For how to build such a test set, see <a href="https://phoebefu6.github.io/learn-text-to-sql-with-phoebe/courses/b5-semantic-layer.html">Text-to-SQL, session b5&nbsp;↗</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Give an assistant a list, a gate and five rules</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First you play the assistant yourself. Then you write the gate that a real one would have to pass. No account and no API key are needed.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 334" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A request passes through a gate with three checks: is the metric in the list, is the split allowed for this metric, is the filter value real. A request that passes gets rows. One that fails gets a sentence that names the choices, and the assistant tries again or tells the person.">
+        <defs>
+          <filter id="s5dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="51" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3F6869" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142324" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5dH { font: 800 12px Inter, sans-serif; fill: #142324; }
+          .s5dL { font: 600 12px Inter, sans-serif; fill: #142324; }
+          .s5dB { font: 800 11px Inter, sans-serif; fill: #6D3709; }
+          .s5dK { font: 400 11px Inter, sans-serif; fill: #142324; }
+        </style>
+        <g filter="url(#s5dSk)" fill="none" stroke="#142324" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="96" width="166" height="84" rx="6" transform="rotate(-0.6 107 138)" fill="#F3F9F9" stroke="#285153" stroke-width="2"/>
+          <path d="M196 138 L242 138" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s5dAr)"/>
+          <rect x="248" y="40" width="330" height="196" rx="6" transform="rotate(0.2 413 138)" fill="#FFFFFF" stroke="#6D3709" stroke-width="2.4"/>
+          <rect x="262" y="76" width="302" height="42" rx="6" fill="#FCF3EB" stroke="#6D3709" stroke-width="1.6"/>
+          <rect x="262" y="128" width="302" height="42" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.6"/>
+          <rect x="262" y="180" width="302" height="42" rx="6" fill="#F3F9F9" stroke="#C5D8D8" stroke-width="1.6"/>
+          <path d="M584 104 L648 80" fill="none" stroke="#142324" stroke-width="2.4" marker-end="url(#s5dAr)"/>
+          <rect x="654" y="40" width="200" height="70" rx="6" transform="rotate(0.5 754 75)" fill="#C1E0E1" stroke="#285153" stroke-width="2"/>
+          <path d="M584 176 L648 198" fill="none" stroke="#6D3709" stroke-width="2.4" marker-end="url(#s5dAr)"/>
+          <rect x="654" y="160" width="200" height="88" rx="6" transform="rotate(-0.5 754 204)" fill="#ECBA8D" stroke="#6D3709" stroke-width="2"/>
+          <path d="M754 254 C754 300 240 306 110 188" fill="none" stroke="#6D3709" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#s5dAr)"/>
+        </g>
+        <text class="s5dH" x="36" y="117">the request</text>
+        <text class="s5dK" x="36" y="135">metric: sales</text>
+        <text class="s5dK" x="36" y="151">by: region</text>
+        <text class="s5dH" x="413" y="64" text-anchor="middle">the gate</text>
+        <text class="s5dL" x="274" y="93">Is the metric in the list?</text>
+        <text class="s5dK" x="274" y="110">sales: no</text>
+        <text class="s5dL" x="274" y="145">Is this split allowed?</text>
+        <text class="s5dK" x="274" y="162">active_subscribers by channel: no</text>
+        <text class="s5dL" x="274" y="197">Does the filter value exist?</text>
+        <text class="s5dK" x="274" y="214">region = Kyoto: no</text>
+        <text class="s5dB" x="612" y="78" text-anchor="middle">yes</text>
+        <text class="s5dH" x="666" y="61">rows</text>
+        <text class="s5dK" x="666" y="79">and the name of the metric</text>
+        <text class="s5dB" x="612" y="204" text-anchor="middle">no</text>
+        <text class="s5dH" x="666" y="181">a sentence</text>
+        <text class="s5dK" x="666" y="199">There is no metric called</text>
+        <text class="s5dK" x="666" y="215">sales. Defined here: ...</text>
+        <text class="s5dB" x="440" y="306" text-anchor="middle">the assistant reads the sentence and tries again, or tells the person</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a good refusal tells the assistant what it can ask instead</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Read before you score.</strong> In the widget choose <em>Writes its own SQL</em>. Open question 3 and find the error in the SQL. Then do the same for question 4.</p>
+      </div>
+      <div class="step">
+        <p><strong>Compare the three ways.</strong> Note right, wrong and refused for each: 2, 6, 0, then 4, 2, 2, then 7, 1, 0. Which change would you pay for?</p>
+      </div>
+      <div class="step">
+        <p><strong>Be the assistant.</strong> Use the box "Send your own request". Answer this: which region has the highest refund rate? Then ask for <code>active_customers</code> by <code>category</code> and read the reason.</p>
+      </div>
+      <div class="step">
+        <p><strong>Write the gate.</strong> Save this as <code>gate.py</code> and run it. It does the first two checks in the picture. The third one, filter values, is yours to add. The last line shows how little the assistant has to read.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · check a request before it runs</span>import json
+
+LAYER = {
+  "revenue":            {"about": "Goods value of delivered orders, in pounds. Also called sales.",
+                         "splits": ["region", "month", "channel"]},
+  "active_customers":   {"about": "Different customers with a delivered order.",
+                         "splits": ["region", "month", "channel"]},
+  "active_subscribers": {"about": "Subscribers on the last Sunday of the period.",
+                         "splits": ["region", "month"]},
+}
+
+def list_metrics():
+    return [{"name": n, "about": m["about"], "splits": m["splits"]} for n, m in LAYER.items()]
+
+def check(text):
+    try:
+        request = json.loads(text)
+    except ValueError:
+        return "refused: that is not valid JSON"
+    metric = LAYER.get(request.get("metric"))
+    if metric is None:
+        return f"refused: no metric called {request.get('metric')}. Defined: {', '.join(LAYER)}"
+    for split in request.get("by", []):
+        if split not in metric["splits"]:
+            return f"refused: {request['metric']} has no split {split}. Allowed: {', '.join(metric['splits'])}"
+    return "ok: the layer writes the SQL"
+
+for text in ['{"metric": "sales", "by": ["month"]}',
+             '{"metric": "revenue", "by": ["month"]}',
+             '{"metric": "active_subscribers", "by": ["channel"]}',
+             'SELECT SUM(total) FROM orders']:
+    print(text)
+    print("  ", check(text))
+print("the assistant reads", len(json.dumps(list_metrics())), "characters")</div>
+        <div class="prompt-box"><span class="label">What it prints</span>{"metric": "sales", "by": ["month"]}
+   refused: no metric called sales. Defined: revenue, active_customers, active_subscribers
+{"metric": "revenue", "by": ["month"]}
+   ok: the layer writes the SQL
+{"metric": "active_subscribers", "by": ["channel"]}
+   refused: active_subscribers has no split channel. Allowed: region, month
+SELECT SUM(total) FROM orders
+   refused: that is not valid JSON
+the assistant reads 387 characters</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the rules.</strong> Copy this text and change it for your own company. Rule 4 is the one that would have saved question 8. If your company allows it, try it with an assistant and paste your metric list below it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · instructions for the assistant</span>You answer questions about Kettle &amp; Co with the metrics below. You do not write SQL.
+1. Pick one metric by its description. If none fits, say so and name the closest one.
+2. Send {"metric": ..., "by": [...], "where": {...}}.
+3. If the layer refuses, read the reason. Try again once. Then tell the person why.
+4. If a word in the question can mean two metrics, ask which one is meant.
+5. End every answer with the name of the metric and its description.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 6</h2>
+      <span class="tag exercise">40 min</span>
+    </div>
+    <ol>
+      <li><strong>Collect twenty real questions</strong> that people asked your data team last month. Use their exact words.</li>
+      <li><strong>Mark each one:</strong> a metric exists, a metric is missing, or the question has two meanings. Count the three groups.</li>
+      <li><strong>Improve five descriptions.</strong> Add the other words people use, and one sentence about when to use a different metric.</li>
+      <li><strong>Read one vendor test</strong> from Part 3 at its source. Write down who ran it, how many questions it had, and what was not tested.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 5 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · A person asks for something that no table can answer. What is the best result?</p>
+      <button class="qopt" type="button">A · A number based on the closest table</button>
+      <button class="qopt" type="button">B · A refusal that says what is missing</button>
+      <button class="qopt" type="button">C · The number zero</button>
+      <button class="qopt" type="button">D · The answer from last month</button>
+      <p class="qwhy">In question 6, free SQL returned 196,380 for a company with 296 subscribers. A refusal with a reason is the correct answer.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · With descriptions, seven of eight questions are right. Why is the last one still wrong?</p>
+      <button class="qopt" type="button">A · The layer is too slow</button>
+      <button class="qopt" type="button">B · The join repeats rows</button>
+      <button class="qopt" type="button">C · Its filter is missing</button>
+      <button class="qopt" type="button">D · "Best month" has two meanings, and nobody asked which</button>
+      <p class="qwhy">December is best by revenue, November by customers. A definition cannot settle that. The assistant has to ask back.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · What do the published accuracy tests have in common?</p>
+      <button class="qopt" type="button">A · Most were run by companies that sell such a product</button>
+      <button class="qopt" type="button">B · They all use the same questions</button>
+      <button class="qopt" type="button">C · They prove that every company gains 20 points</button>
+      <button class="qopt" type="button">D · They compare the same models</button>
+      <p class="qwhy">data.world, dbt Labs and Cube all sell something of this kind. The direction is the same. The sizes come from different questions, tables and models.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The scores for eight questions in three ways</span><span class="note">Computed in your browser from hand-written SQL and requests. A separate Python version gives the same values</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Tools for assistants</span><span class="note"><a href="https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools">dbt docs, tools of the dbt MCP server&nbsp;↗</a></span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">dbt Labs: 2023 and 2026 results, errors against wrong answers</span><span class="note"><a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026">Ganz and Perigaud, dbt Developer Blog, April 2026&nbsp;↗</a>. Vendor evidence</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Cube: 4 KB document, three models</span><span class="note"><a href="https://arxiv.org/abs/2604.25149">Rumiantsau and Fokeev, arXiv 2604.25149&nbsp;↗</a>. Vendor evidence</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">data.world: 16% to 54%</span><span class="note"><a href="https://arxiv.org/abs/2311.07509">Sequeda, Allemang and Jacob, arXiv 2311.07509&nbsp;↗</a>. Abstract read. Vendor evidence</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Knowledge or format</span><span class="note"><a href="https://arxiv.org/abs/2609.22259">Qing Ye, arXiv 2609.22259&nbsp;↗</a>. Abstract read</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The errors in the hand-written SQL</span><span class="note">Constructed to show typical mistakes. They say nothing about how often a model makes them</span></div>
+    </div>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 5 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>One job</b><span>The assistant picks a name. The layer writes the SQL.</span></div>
+      <div class="cheat-item"><b>Descriptions</b><span>Instructions now. Add the other words people use.</span></div>
+      <div class="cheat-item"><b>Refusal</b><span>Better than a wrong number. Say what can be asked instead.</span></div>
+      <div class="cheat-item"><b>Two meanings</b><span>"Best month": ask back, do not guess.</span></div>
+      <div class="cheat-item"><b>Evidence</b><span>All tests point up. Most come from sellers.</span></div>
+      <div class="cheat-item"><b>Knowledge first</b><span>Written rules help in any format. A compiler enforces them.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Now people and assistants can ask for the same number. But your company already has dashboards, sheets and habits. Session 6 moves them over one number at a time, without a big rebuild.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 5 of 6 · learn-semantic-layer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="04-dbt-cube-and-lookml-compared.html">← Prev: dbt, Cube and LookML compared</a> &nbsp;·&nbsp; <a href="06-rolling-it-out.html">Next: Rolling it out without a rebuild →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/sml-rows.js?v=2"></script>
+<script src="../assets/sml-live.js?v=2"></script>
+<script src="../assets/sml-widgets.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
+</body>
+</html>
